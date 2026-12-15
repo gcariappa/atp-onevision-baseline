@@ -266,9 +266,10 @@ def findings(pm, fm, et):
             f"Players ranked 51-100 took about {acc_post:.0f} main-draw places per Masters event in 2023-24, vs "
             f"{acc_pre:.0f} in 2015-22 (about {100 * (acc_post / acc_pre - 1):.0f}% more). The bigger draws mostly "
             f"added matches below the top 20, not for it.",
-            "The question for OneVision: top-20 load grew through how many events players enter, which a "
-            "participation-linked bonus encourages. Can the 2028 changes ease that without giving back the access "
-            "below? The ATP says players ranked 50-100 can now play seven Masters main draws, more than this data covers.",
+            "The question for OneVision: top-20 players' load grew because they enter more events, which a bonus "
+            "tied to participation rewards. Can the 2028 changes cut that load while keeping the extra Masters places "
+            "that players ranked 51-100 gained? The ATP says they can now play seven Masters main draws, more than "
+            "this data covers.",
         ],
     }
 
