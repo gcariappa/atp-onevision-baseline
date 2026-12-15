@@ -115,6 +115,24 @@ def entries_top20(m: pd.DataFrame) -> pd.DataFrame:
     return n[n["rank"] <= TOP]
 
 
+def absences(df: pd.DataFrame, top: int = 5) -> pd.DataFrame:
+    """Masters events missed by players ranked top 5 at any point in the season (context for the averages)."""
+    m = df[df["tourney_level"] == "M"]
+    a = pd.concat([df[["season", "winner_name", "winner_rank"]].set_axis(["season", "player", "rank"], axis=1),
+                   df[["season", "loser_name", "loser_rank"]].set_axis(["season", "player", "rank"], axis=1)])
+    best = a.groupby(["season", "player"])["rank"].min()
+    played = pd.concat([m[["season", "tourney_name", "winner_name"]].set_axis(["season", "event", "player"], axis=1),
+                        m[["season", "tourney_name", "loser_name"]].set_axis(["season", "event", "player"], axis=1)])
+    rows = []
+    for season, events in m.groupby("season")["tourney_name"].unique().items():
+        for player in best.loc[season][best.loc[season] <= top].index:
+            got = set(played[(played["season"] == season) & (played["player"] == player)]["event"])
+            missed = sorted(e.replace(" Masters", "") for e in set(events) - got)
+            rows.append({"season": season, "player": player, "events_held": len(events),
+                         "missed": len(missed), "missed_events": ", ".join(missed)})
+    return pd.DataFrame(rows).sort_values(["season", "missed"], ascending=[True, False])
+
+
 def expansion_test(df: pd.DataFrame) -> pd.DataFrame:
     """Expansion or a generation that wins more? Compare top-20 matches per event at the events that
     expanded in 2023 with events whose draw did not change, before and after (difference-in-differences)."""
@@ -292,6 +310,17 @@ METHOD = [
     "player once per event (qualifiers included).",
     "No reliable public 2025 data yet. This is a baseline, not a test of the 2028 reforms.",
 ]
+CONTEXT = [
+    "2022: Novak Djokovic missed Indian Wells and Miami because, unvaccinated, he could not enter the US; he also "
+    "missed Canada and Cincinnati. Shanghai was not held in 2020-22. Both pull 2022's load figures down.",
+    "2023: Rafael Nadal, injured (hip), played no Masters events. 2024: Djokovic missed five, including after knee "
+    "surgery in June.",
+    "Veterans can opt out: a long-standing ATP rule lifts the Masters commitment for players with 600+ matches, "
+    "12+ years on tour and aged 31+. Averages mix them with players who must play, and the 2028 rules will "
+    "affect the two groups differently.",
+    "Even against 2018-19, when all nine events were held, top-20 players entered more Masters in 2023-24 "
+    "(about 6.6 v 5.2 a season), so the rise is not only Shanghai's return.",
+]
 FOOT = ("Data: Jeff Sackmann ATP match data (CC BY-NC-SA 4.0). Retirements and walkovers from score text. "
         "2020 (grey) shortened by COVID. Dashed line: Masters expansion (2023). Not ATP data.")
 
@@ -350,7 +379,7 @@ def place(fig, grid, L, top, w=0.39, h=0.165, gap=0.09):
         tag_axes(ax, tag)
 
 
-def report(pm, fm, et, out: Path):
+def report(pm, fm, et, absences_table, out: Path):
     L = 0.08
     a, b = pm.index.min(), pm.index.max()
     grid = charts(pm, fm)
@@ -366,18 +395,36 @@ def report(pm, fm, et, out: Path):
 
     p2 = plt.figure(figsize=(8.27, 11.69))
     header(p2, L, "Supporting detail", "Workload, availability and how often the top seeds go deep")
-    place(p2, grid[4:], L, top=0.835)
-    y = 0.33
-    y = section(p2, L, y, "How I would track both aims from 2028", TRACK, size=8, step=0.014, bullet="–  ")
-    y = section(p2, L, y - 0.01, "Method and limits", METHOD, size=8, step=0.014, bullet="–  ")
+    place(p2, grid[4:], L, top=0.84, h=0.125, gap=0.08)
+    y = section(p2, L, 0.42, "Real-world context behind the numbers", CONTEXT, size=8, step=0.0135, bullet="–  ")
+    section(p2, L, y - 0.008, "How I would track both aims from 2028", TRACK, size=8, step=0.0135, bullet="–  ")
     p2.text(L, 0.025, FOOT, fontsize=6, color=SOFT)
 
+    p3 = plt.figure(figsize=(8.27, 11.69))
+    header(p3, L, "Method and limits", "What the numbers can and cannot say")
+    y = section(p3, L, 0.885, "Limits, from first principles", METHOD, size=8.5, step=0.0145, bullet="–  ")
+    ab = absences_table
+    p3.text(L, y - 0.004, "TOP-5 PLAYERS WHO MISSED THREE OR MORE MASTERS EVENTS", fontsize=7.5, color=ACCENT,
+            fontweight="bold")
+    y -= 0.026
+    for col, x in (("Season", 0), ("Player", 0.08), ("Missed", 0.33), ("Events missed", 0.42)):
+        p3.text(L + x, y, col, fontsize=7.5, color=SOFT, fontweight="bold")
+    for _, r in ab[ab["missed"] >= 3].iterrows():
+        y -= 0.0135
+        for val, x in ((r["season"], 0), (r["player"], 0.08), (f"{r['missed']} of {r['events_held']}", 0.33),
+                       ("All of them" if r["missed"] == r["events_held"] else r["missed_events"], 0.42)):
+            p3.text(L + x, y, str(val), fontsize=7.5, color=INK)
+    p3.text(L, y - 0.022, "Full list for every top-5 player: outputs/top5_masters_absences.csv. Reasons (injury, "
+            "travel rules, choice) are not in the data.", fontsize=7, color=SOFT)
+    p3.text(L, 0.025, FOOT, fontsize=6, color=SOFT)
+
     with PdfPages(out / "onevision_one_pager.pdf") as pdf:
-        pdf.savefig(p1)
-        pdf.savefig(p2)
+        for f in (p1, p2, p3):
+            pdf.savefig(f)
     p1.savefig(out / "onevision_one_pager.png", dpi=150)
     p2.savefig(out / "onevision_page2.png", dpi=150)
-    plt.close(p1); plt.close(p2)
+    p3.savefig(out / "onevision_page3.png", dpi=150)
+    plt.close(p1); plt.close(p2); plt.close(p3)
 
     charts_dir = out / "charts"; charts_dir.mkdir(exist_ok=True)
     for old in charts_dir.glob("chart_*.png"):
@@ -398,9 +445,11 @@ def main():
     df = load(a.data, a.start, a.end)
     pm, fm, et = player_metrics(df), fan_metrics(df), expansion_test(df)
     et.to_csv(a.out / "expansion_test.csv")
+    ab = absences(df)
+    ab.to_csv(a.out / "top5_masters_absences.csv", index=False)
     pm.to_csv(a.out / "player_metrics.csv")
     fm.to_csv(a.out / "fan_metrics.csv")
-    report(pm, fm, et, a.out)
+    report(pm, fm, et, ab, a.out)
     for k, v in findings(pm, fm, et).items():
         for ln in v:
             print(f"[{k}] {ln}")

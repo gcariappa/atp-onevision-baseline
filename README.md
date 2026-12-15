@@ -30,12 +30,21 @@ I looked at three things:
 ## Expansion or a generation that wins more?
 A first-principles check on the workload rise. If a new generation were simply winning more, top-20 players would play more matches per event everywhere. If the bigger draws were the cause, matches per event would rise only at the expanded events. Comparing the three events that moved to 96-player draws in 2023 (Madrid, Rome, Shanghai) with events whose draws did not change (Monte Carlo, Canada, Cincinnati, Paris), before and after 2023, shows neither: matches per event barely moved in either group. The extra load came from top-20 players entering more Masters events.
 
+## Real-world context behind the numbers
+Averages hide who was missing and why. `outputs/top5_masters_absences.csv` lists the Masters events each top-5 player missed in every season. Four points change how the load figures should be read:
+
+- **2022:** Novak Djokovic missed Indian Wells and Miami because, unvaccinated, he could not enter the US ([NBC Sports](https://www.nbcsports.com/tennis/news/unvaccinated-novak-djokovic-says-he-is-out-of-indian-wells-miami)). The data shows he also missed Canada and Cincinnati. Shanghai was not held in 2020-22. Both pull 2022's figures down, which flatters the 2022-23 jump.
+- **2023-24:** Rafael Nadal played no Masters events in 2023 because of a hip injury ([CBS Sports](https://www.cbssports.com/tennis/news/rafael-nadal-pulls-out-of-french-open-because-of-hip-injury-says-he-plans-to-retire-after-2024)). Djokovic missed five in 2024, including after knee surgery in June ([Sky Sports](https://www.skysports.com/tennis/news/12040/13148277/novak-djokovic-has-knee-surgery-and-targets-return-as-soon-as-possible-after-french-open-withdrawal)).
+- **Veterans can opt out:** a long-standing ATP rule cuts a player's Masters commitment by one event for each of 600+ matches, 12+ years on tour and age 31+, and lifts it entirely when all three are met ([rule text as quoted in 2012](https://tennishorts.com/federer-first-to-enjoy-quirky-atp-world-tour-rule); check the current rulebook for today's wording). The top-20 averages mix these veterans with players who must play, and the 2028 rules will affect the two groups differently.
+- **The rise holds without Shanghai:** even against 2018-19, when all nine events were held, top-20 players entered more Masters events in 2023-24 (about 6.6 v 5.2 a season).
+
 ## Output
-- `outputs/onevision_one_pager.pdf`: two pages. Page 1 = findings and the four key charts; page 2 = supporting charts, what I would track from 2028, method and limits
-- `outputs/onevision_one_pager.png`, `outputs/onevision_page2.png`: the pages as images
+- `outputs/onevision_one_pager.pdf`: three pages. Page 1 = findings and the four key charts; page 2 = supporting charts, real-world context and what I would track from 2028; page 3 = method, limits and top players' absences
+- `outputs/onevision_one_pager.png`, `outputs/onevision_page2.png`, `outputs/onevision_page3.png`: the pages as images
 - `outputs/onevision_one_pager.docx`: editable Word version (text editable, charts as images in `outputs/charts/`)
 - `outputs/player_metrics.csv`, `outputs/fan_metrics.csv`: season tables
 - `outputs/expansion_test.csv`: the expansion-or-generation check
+- `outputs/top5_masters_absences.csv`: Masters events missed by each top-5 player, by season
 
 ## Run it
 ```bash

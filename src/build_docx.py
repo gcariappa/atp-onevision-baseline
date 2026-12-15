@@ -9,7 +9,7 @@ from docx.oxml.ns import qn
 
 sys.path.insert(0, str(Path(__file__).parent))
 import pandas as pd
-from analysis import findings, TRACK, METHOD, FOOT
+from analysis import findings, TRACK, METHOD, FOOT, CONTEXT
 from docx.enum.text import WD_BREAK
 
 INK, ACCENT, SOFT = RGBColor(0x16, 0x23, 0x3b), RGBColor(0x1d, 0x6b, 0x5f), RGBColor(0x4f, 0x5a, 0x6b)
@@ -59,12 +59,39 @@ def main():
     run(para(doc, 2), "Supporting detail", 17, True, font="Georgia")
     run(para(doc, 8), "Workload, availability and how often the top seeds go deep", 10)
     chart_table(5)
+    run(para(doc, 2), "REAL-WORLD CONTEXT BEHIND THE NUMBERS", 8, True, ACCENT)
+    for ln in CONTEXT:
+        run(para(doc, 1), "–  " + ln, 8.5)
     run(para(doc, 2), "HOW I WOULD TRACK BOTH AIMS FROM 2028", 8, True, ACCENT)
     for ln in TRACK:
         run(para(doc, 1), "–  " + ln, 8.5)
-    run(para(doc, 2), "METHOD AND LIMITS", 8, True, ACCENT)
+    run(para(doc, 0), FOOT, 6.5, color=SOFT)
+    para(doc, 0).add_run().add_break(WD_BREAK.PAGE)
+
+    run(para(doc, 2), "Method and limits", 17, True, font="Georgia")
+    run(para(doc, 8), "What the numbers can and cannot say", 10)
+    run(para(doc, 2), "LIMITS, FROM FIRST PRINCIPLES", 8, True, ACCENT)
     for ln in METHOD:
         run(para(doc, 1), "–  " + ln, 8.5)
+    run(para(doc, 2), "TOP-5 PLAYERS WHO MISSED THREE OR MORE MASTERS EVENTS", 8, True, ACCENT)
+    ab = pd.read_csv(a.out / "top5_masters_absences.csv")
+    ab = ab[ab["missed"] >= 3]
+    t = doc.add_table(rows=1, cols=4)
+    for c, h in zip(t.rows[0].cells, ["Season", "Player", "Missed", "Events missed"]):
+        run(c.paragraphs[0], h, 8, True, SOFT)
+    for _, r in ab.iterrows():
+        cells = t.add_row().cells
+        vals = [r["season"], r["player"], f"{r['missed']} of {r['events_held']}",
+                "All of them" if r["missed"] == r["events_held"] else r["missed_events"]]
+        for c, v in zip(cells, vals):
+            run(c.paragraphs[0], str(v), 8)
+    t.autofit = False
+    for row in t.rows:
+        for c, w in zip(row.cells, (1.4, 3.8, 1.6, 11.0)):
+            c.width = Cm(w)
+            pf = c.paragraphs[0].paragraph_format
+            pf.space_after = Pt(0); pf.space_before = Pt(0)
+    run(para(doc, 0), "Reasons (injury, travel rules, choice) are not in the data.", 7, color=SOFT)
     run(para(doc, 0), FOOT, 6.5, color=SOFT)
     doc.save(a.out / "onevision_one_pager.docx")
 
