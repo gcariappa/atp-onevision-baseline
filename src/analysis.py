@@ -90,7 +90,41 @@ def player_metrics(df: pd.DataFrame) -> pd.DataFrame:
     ]).sort_values("rank").drop_duplicates(["t", "pid"])
     mid = e[(e["rank"] > 50) & (e["rank"] <= 100)]
     out["masters_entries_rank51_100"] = mid.groupby("season").size()
+    out["masters_places_rank51_100_per_event"] = out["masters_entries_rank51_100"] / events
     out["draw96_events"] = (m.groupby(["season", "tourney_id"]).size() > 90).groupby("season").sum()
+    # decompose top-20 Masters load: events entered x matches per event
+    t20 = entries_top20(m)
+    out["top20_masters_entries_per_player"] = t20.groupby(["season", "pid"]).size().groupby("season").mean()
+    out["top20_matches_per_masters_entry"] = t20.groupby("season")["n"].mean()
+    return out.round(2)
+
+
+EXPANDED = ("Madrid Masters", "Rome Masters", "Shanghai Masters")  # moved to 96-player draws in 2023
+ALWAYS96 = ("Indian Wells Masters", "Miami Masters")
+
+
+def entries_top20(m: pd.DataFrame) -> pd.DataFrame:
+    """One row per top-20 player per Masters event: matches played there (n)."""
+    e = pd.concat([
+        m[["season", "tourney_name", "tourney_id", "winner_id", "winner_rank"]].set_axis(
+            ["season", "event", "t", "pid", "rank"], axis=1),
+        m[["season", "tourney_name", "tourney_id", "loser_id", "loser_rank"]].set_axis(
+            ["season", "event", "t", "pid", "rank"], axis=1),
+    ])
+    n = e.groupby(["season", "event", "t", "pid"]).agg(n=("rank", "size"), rank=("rank", "min")).reset_index()
+    return n[n["rank"] <= TOP]
+
+
+def expansion_test(df: pd.DataFrame) -> pd.DataFrame:
+    """Expansion or a generation that wins more? Compare top-20 matches per event at the events that
+    expanded in 2023 with events whose draw did not change, before and after (difference-in-differences)."""
+    m = df[(df["tourney_level"] == "M") & (df["season"] != 2020)]
+    t = entries_top20(m)
+    t = t[~t["event"].isin(ALWAYS96)]
+    t["group"] = t["event"].isin(EXPANDED).map({True: "expanded", False: "unchanged"})
+    t["period"] = (t["season"] >= 2023).map({True: "2023-24", False: "2015-22"})
+    out = t.pivot_table(index="group", columns="period", values="n", aggfunc="mean")
+    out["change"] = out["2023-24"] - out["2015-22"]
     return out.round(2)
 
 
@@ -194,29 +228,33 @@ def stacked(ax, pm, title, sub):
     mark_expansion(ax, label=False)
 
 
-def findings(pm, fm):
+def findings(pm, fm, et):
     b = pm.index.max()
     a = pm.index.min()
     mu = pm["top20_v_top20_per_event"].drop(2020, errors="ignore")
     lo = pm["top20_250_500_matches"]
-    tot, mas = pm["top20_total_matches"], pm["top20_masters_matches"]
+    tot = pm["top20_total_matches"]
+    ent = pm["top20_masters_entries_per_player"]
+    per = pm["top20_matches_per_masters_entry"].drop(2020, errors="ignore")
     early = lo.loc[[y for y in (2015, 2016, 2017) if y in lo.index]].mean()
     peak_y = lo.loc[lo.index >= 2021].idxmax()
     mq = fm["marquee_final_pct"]
-    acc = pm["masters_entries_rank51_100"]
+    acc = pm["masters_places_rank51_100_per_event"]
     acc_pre = acc.loc[(acc.index <= 2022) & (acc.index != 2020)].mean()
     acc_post = acc.loc[acc.index >= 2023].mean()
+    did = et.loc["expanded", "change"] - et.loc["unchanged", "change"]
     return {
         "Less overplay? Player workload": [
             f"Top-20 players' tour-level matches rose from {tot.loc[2022]:.0f} a season in 2022 to "
-            f"{tot.loc[2023]:.0f} in 2023 and {tot.loc[b]:.0f} in {b}. Most of the rise came from Masters matches "
-            f"({mas.loc[2022]:.0f} to {mas.loc[mas.index >= 2023].mean():.0f}), as three more events moved to "
-            f"96-player draws, back to {a}-{a+1} levels.",
+            f"{tot.loc[2023]:.0f} in 2023 and {tot.loc[b]:.0f} in {b}. At Masters events, the rise came from "
+            f"entering more events ({ent.loc[2022]:.1f} a season in 2022, {ent.loc[2023]:.1f} in 2023, helped by "
+            f"Shanghai's return), not from deeper runs: matches per event stayed at {per.min():.1f}-{per.max():.1f}.",
+            f"Bigger draws added little load at the top: at the three events that expanded in 2023, top-20 "
+            f"players' matches per event rose by {et.loc['expanded', 'change']:.2f}, vs "
+            f"{et.loc['unchanged', 'change']:.2f} at unchanged events (a difference of about {did:.1f} a match).",
             f"Top-20 players' 250/500 matches fell from about {early:.0f} a season (2015-17) to "
             f"{lo.loc[2019]:.0f}-{lo.loc[2018]:.0f} (2018-19), then rose to {lo.loc[peak_y]:.0f} in {peak_y} "
             f"and {lo.loc[b]:.0f} in {b}. OneVision's cap on 250 results counting is aimed at part of this load.",
-            f"Retirements and walkovers end about {pm['ret_wo_rate_pct'].mean():.0f}% of Masters matches, "
-            f"peaking at {pm['ret_wo_rate_pct'].max():.1f}% in {pm['ret_wo_rate_pct'].idxmax()}.",
         ],
         "Bigger matchups? What fans see": [
             f"Top-20 v top-20 matchups per Masters event fell from {mu.max():.0f} ({mu.idxmax()}) to "
@@ -225,12 +263,12 @@ def findings(pm, fm):
             f"vs {mq.loc[mq.index <= a+2].mean():.0f}% in {a}-{a+2}.",
         ],
         "The trade-off: who gains from the expansion": [
-            f"Players ranked 51-100 took {acc.loc[2023]:.0f} Masters main-draw places in 2023 and "
-            f"{acc.loc[b]:.0f} in {b}, about {100 * (acc_post / acc_pre - 1):.0f}% more than the 2015-22 average "
-            f"of {acc_pre:.0f}. The same change that added load at the top opened doors below it.",
-            "The question for OneVision: can the 2028 ranking changes ease the top players' load without "
-            "giving back that access? The ATP says players ranked 50-100 can now play seven Masters main draws, "
-            "more than this data covers.",
+            f"Players ranked 51-100 took about {acc_post:.0f} main-draw places per Masters event in 2023-24, vs "
+            f"{acc_pre:.0f} in 2015-22 (about {100 * (acc_post / acc_pre - 1):.0f}% more). The bigger draws mostly "
+            f"added matches below the top 20, not for it.",
+            "The question for OneVision: top-20 load grew through how many events players enter, which a "
+            "participation-linked bonus encourages. Can the 2028 changes ease that without giving back the access "
+            "below? The ATP says players ranked 50-100 can now play seven Masters main draws, more than this data covers.",
         ],
     }
 
@@ -242,12 +280,16 @@ TRACK = [
     "Trade-off: Masters main-draw places for players ranked 51-100, set against top-20 load",
 ]
 METHOD = [
-    "Rankings and seeds are taken at match time. 'Per top-20 player' averages the matches each player "
-    "played while ranked top 20.",
-    "Masters main-draw places count each player once per event, by ranking at their first match "
-    "(qualifiers included).",
-    "Match counts miss match length, travel and exhibitions. Public minutes data is patchy.",
-    "No reliable public 2025 data yet, so changes since the end of 2024 are not covered.",
+    "Match counts are a proxy for load. Minutes on court and recovery days between matches are closer to it, "
+    "but public minutes data is patchy.",
+    "Expansion or generation? Tested by comparing matches per event at the three expanded events with "
+    "unchanged events, before and after 2023. Two seasons after is a short window.",
+    "Shanghai was not played in 2020-22, so any 2022-23 comparison mixes the expansion with its return.",
+    "Retirements and walkovers mix injury with withdrawals, so they are not a clean fatigue signal.",
+    "Marquee finals rest on 8-9 finals a season, so single seasons swing widely.",
+    "'Top-20' is ranking at match time; players move in and out within a season. Masters places count each "
+    "player once per event (qualifiers included).",
+    "No reliable public 2025 data yet. This is a baseline, not a test of the 2028 reforms.",
 ]
 FOOT = ("Data: Jeff Sackmann ATP match data (CC BY-NC-SA 4.0). Retirements and walkovers from score text. "
         "2020 (grey) shortened by COVID. Dashed line: Masters expansion (2023). Not ATP data.")
@@ -256,8 +298,8 @@ FOOT = ("Data: Jeff Sackmann ATP match data (CC BY-NC-SA 4.0). Retirements and w
 def charts(pm, fm):
     """(tag, draw) pairs. First four go on page 1, the rest on page 2."""
     def access(ax):
-        bar(ax, pm["masters_entries_rank51_100"], "Masters places for players ranked 51-100",
-            "Main-draw places per season")
+        bar(ax, pm["masters_places_rank51_100_per_event"], "Masters places for players ranked 51-100",
+            "Main-draw places per event")
         mark_expansion(ax)
 
     def top20(ax):
@@ -307,7 +349,7 @@ def place(fig, grid, L, top, w=0.39, h=0.165, gap=0.09):
         tag_axes(ax, tag)
 
 
-def report(pm, fm, out: Path):
+def report(pm, fm, et, out: Path):
     L = 0.08
     a, b = pm.index.min(), pm.index.max()
     grid = charts(pm, fm)
@@ -316,7 +358,7 @@ def report(pm, fm, out: Path):
     header(p1, L, "Less overplay, bigger matchups: where the Tour starts from",
            f"A pre-2028 baseline for OneVision's two aims and the trade-off between them, from {a}-{b} match data")
     y = 0.885
-    for head, lines in findings(pm, fm).items():
+    for head, lines in findings(pm, fm, et).items():
         y = section(p1, L, y, head, lines)
     place(p1, grid[:4], L, top=y - 0.06)
     p1.text(L, 0.025, FOOT, fontsize=6, color=SOFT)
@@ -353,11 +395,12 @@ def main():
     a = ap.parse_args()
     a.out.mkdir(exist_ok=True)
     df = load(a.data, a.start, a.end)
-    pm, fm = player_metrics(df), fan_metrics(df)
+    pm, fm, et = player_metrics(df), fan_metrics(df), expansion_test(df)
+    et.to_csv(a.out / "expansion_test.csv")
     pm.to_csv(a.out / "player_metrics.csv")
     fm.to_csv(a.out / "fan_metrics.csv")
-    report(pm, fm, a.out)
-    for k, v in findings(pm, fm).items():
+    report(pm, fm, et, a.out)
+    for k, v in findings(pm, fm, et).items():
         for ln in v:
             print(f"[{k}] {ln}")
 

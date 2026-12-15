@@ -30,6 +30,7 @@ def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--out", type=Path, default=Path("outputs")); a = ap.parse_args()
     pm = pd.read_csv(a.out / "player_metrics.csv", index_col=0)
     fm = pd.read_csv(a.out / "fan_metrics.csv", index_col=0)
+    et = pd.read_csv(a.out / "expansion_test.csv", index_col=0)
     doc = Document()
     sec = doc.sections[0]
     sec.page_width, sec.page_height = Cm(21), Cm(29.7)
@@ -40,7 +41,7 @@ def main():
     run(para(doc, 1), f"A pre-2028 baseline for OneVision's two aims and the trade-off between them, from "
         f"{a_}-{b_} match data", 10)
     run(para(doc, 8), "Gana Cariappa  |  Independent analysis of public data", 8, color=SOFT)
-    for head, lines in findings(pm, fm).items():
+    for head, lines in findings(pm, fm, et).items():
         run(para(doc, 2), head.upper(), 8, True, ACCENT)
         for ln in lines:
             run(para(doc, 3), ln, 9)
