@@ -1,81 +1,56 @@
 # Less overplay, bigger matchups: where the Tour starts from
 
-OneVision, the ATP's reform plan that takes effect in 2028, sets out to cut overplay and to give fans more of
-the top players facing each other at the biggest events. Before 2028 changes anything, I wanted a clear picture
-of where the Tour stands on both, using public 2015-2024 match data.
+OneVision, the ATP's reform plan for 2028, aims to cut overplay and to give fans more of the top players
+facing each other at the biggest events. Before 2028 changes anything, I measured where the Tour stands on both,
+using public match data from 2015 to 2024.
 
-I looked at three things:
+**[Read the 3-page report (PDF)](outputs/onevision_one_pager.pdf)** · [Editable Word version](outputs/onevision_one_pager.docx) · [Full findings and method](docs/details.md)
 
-- **Overplay:** how much top-20 players play, and how often Masters matches end early.
-- **Matchups:** how often top players meet in the late rounds and finals of Masters events. This is the core
-  of the ATP's own pitch: it wants the best players in the best events.
-- **The trade-off:** the 2023 Masters expansion gave more main-draw places to lower-ranked players. I checked
-  whether it also added load for the top players.
+## Four takeaways
 
-## Headline findings (2015-2024)
-**Less overplay? Player workload**
-- Top-20 players' tour-level matches rose from 39 a season in 2022 to 44 in 2023 and 42 in 2024. At Masters events, the rise came from entering more events (5.2 a season in 2022, 7.1 in 2023, helped by Shanghai's return), not from deeper runs: matches per event stayed at 2.5-2.9.
-- Bigger draws added little load at the top: at the three events that expanded in 2023, top-20 players' matches per event rose by 0.12, vs 0.03 at unchanged events (a difference of about 0.1 a match). See `outputs/expansion_test.csv`.
-- Top-20 players' 250/500 matches fell from about 17 a season (2015-17) to 13-14 (2018-19), then rose to 19 in 2023 and 16 in 2024. OneVision's cap on 250 results counting is aimed at part of this load.
-- Retirements and walkovers end about 3% of Masters matches, peaking at 4.0% in 2023.
+### 1. Top players are playing more because they enter more events, not because draws got bigger
+Top-20 players averaged 44 tour-level matches in 2023 and 42 in 2024, up from 39 in 2022. They entered 7.1 Masters
+events in 2023, against 5.2 in 2018-19, but played no more matches per event. Bigger Masters draws added about
+0.1 of a match per event.
 
-**Bigger matchups? What fans see**
-- Top-20 v top-20 matchups per Masters event fell from 11 (2015) to 4 (2021) and have recovered only to 8 (2022-24).
-- 31% of Masters finals in 2022-24 were top-10 v top-10, vs 63% in 2015-17.
+<p>
+<img src="outputs/charts/chart_1.png" width="49%" alt="Tour-level matches per top-20 player">
+<img src="outputs/charts/chart_7.png" width="49%" alt="Masters events entered per top-20 player">
+</p>
 
-**The trade-off: who gains from the expansion**
-- Players ranked 51-100 took about 25 main-draw places per Masters event in 2023-24, vs 18 in 2015-22 (about 42% more). The bigger draws mostly added matches below the top 20, not for it.
-- The question for OneVision: top-20 players' load grew because they enter more events, which a bonus tied to participation rewards. Can the 2028 changes cut that load while keeping the extra Masters places that players ranked 51-100 gained?
+### 2. Fans are seeing fewer of the top players face each other
+Top-20 v top-20 matchups per Masters event fell from 11 in 2015 to 4 in 2021, and have only recovered to 8.
+Only 31% of Masters finals in 2022-24 were top-10 v top-10, against 63% in 2015-17.
 
-## Expansion or a generation that wins more?
-A first-principles check on the workload rise. If a new generation were simply winning more, top-20 players would play more matches per event everywhere. If the bigger draws were the cause, matches per event would rise only at the expanded events. Comparing the three events that moved to 96-player draws in 2023 (Madrid, Rome, Shanghai) with events whose draws did not change (Monte Carlo, Canada, Cincinnati, Paris), before and after 2023, shows neither: matches per event barely moved in either group. The extra load came from top-20 players entering more Masters events.
+<p>
+<img src="outputs/charts/chart_3.png" width="49%" alt="Top-20 v top-20 matchups per Masters event">
+<img src="outputs/charts/chart_4.png" width="49%" alt="Marquee Masters finals">
+</p>
+
+### 3. The 2023 Masters expansion mainly helped players ranked below the top 20
+Players ranked 51-100 took about 25 main-draw places per Masters event in 2023-24, against 18 before, which is
+about 42% more.
+
+<p><img src="outputs/charts/chart_2.png" width="49%" alt="Masters places for players ranked 51-100"></p>
+
+### 4. The question for 2028
+Top players' load grew because they enter more events, which the bonus rules reward. Can OneVision cut that load
+while keeping the extra places that players ranked 51-100 gained?
 
 ## Real-world context behind the numbers
-Averages hide who was missing and why. `outputs/top5_masters_absences.csv` lists the Masters events each top-5 player missed in every season. Four points change how the load figures should be read:
+- **2022 was unusual.** Djokovic missed four Masters events (unable to enter the US unvaccinated) and Shanghai
+  was not held, which makes the 2022-23 jump look bigger.
+- **Injuries shape the averages.** Nadal played no Masters events in 2023 (hip); Djokovic missed five in 2024
+  (knee surgery).
+- **The rules push top players to enter.** Under the 2026 rulebook, top-30 players must play every Masters event
+  they are accepted into, plus four ATP 500s. Each Masters event missed cuts their share of a $21.5m bonus pool
+  by 25%.
+- **The rise is real.** Even against 2018-19, when all nine events were held, top-20 players entered more
+  Masters events in 2023-24 (6.6 v 5.2 a season).
 
-- **2022:** Novak Djokovic missed Indian Wells and Miami because, unvaccinated, he could not enter the US ([NBC Sports](https://www.nbcsports.com/tennis/news/unvaccinated-novak-djokovic-says-he-is-out-of-indian-wells-miami)). The data shows he also missed Canada and Cincinnati. Shanghai was not held in 2020-22. Both pull 2022's figures down, which flatters the 2022-23 jump.
-- **2023-24:** Rafael Nadal played no Masters events in 2023 because of a hip injury ([CBS Sports](https://www.cbssports.com/tennis/news/rafael-nadal-pulls-out-of-french-open-because-of-hip-injury-says-he-plans-to-retire-after-2024)). Djokovic missed five in 2024, including after knee surgery in June ([Sky Sports](https://www.skysports.com/tennis/news/12040/13148277/novak-djokovic-has-knee-surgery-and-targets-return-as-soon-as-possible-after-french-open-withdrawal)).
-- **Veterans can opt out:** a long-standing ATP rule cuts a player's Masters commitment by one event for each of 600+ matches, 12+ years on tour and age 31+, and lifts it entirely when all three are met ([rule text as quoted in 2012](https://tennishorts.com/federer-first-to-enjoy-quirky-atp-world-tour-rule); check the current rulebook for today's wording). The top-20 averages mix these veterans with players who must play, and the 2028 rules will affect the two groups differently.
-- **The rise holds without Shanghai:** even against 2018-19, when all nine events were held, top-20 players entered more Masters events in 2023-24 (about 6.6 v 5.2 a season).
+Sources and the full list of top players' absences are in [the detail page](docs/details.md#real-world-context-full-with-sources).
 
-## Output
-- `outputs/onevision_one_pager.pdf`: three pages. Page 1 = findings and the four key charts; page 2 = supporting charts, real-world context and what I would track from 2028; page 3 = method, limits and top players' absences
-- `outputs/onevision_one_pager.png`, `outputs/onevision_page2.png`, `outputs/onevision_page3.png`: the pages as images
-- `outputs/onevision_one_pager.docx`: editable Word version (text editable, charts as images in `outputs/charts/`)
-- `outputs/player_metrics.csv`, `outputs/fan_metrics.csv`: season tables
-- `outputs/expansion_test.csv`: the expansion-or-generation check
-- `outputs/top5_masters_absences.csv`: Masters events missed by each top-5 player, by season
-
-## Run it
-```bash
-git clone https://github.com/farhadGithub/tennis-atp-data.git
-pip install -r requirements.txt
-python src/analysis.py --data tennis-atp-data/data/raw
-python src/build_docx.py --out outputs   # optional: editable Word version
-```
-
-## Method and limits
-- Match counts are a proxy for load. Minutes on court and recovery days between matches are closer to it, but public minutes data is patchy.
-- The expansion test uses only two seasons after the change, so it is a short window. Indian Wells and Miami (96-player draws throughout) are left out of it.
-- Shanghai was not played in 2020-22, so any 2022-23 comparison mixes the expansion with its return.
-- Retirements and walkovers are read from the score text (`RET`, `W/O`). They mix injury with withdrawals, so they are not a clean fatigue signal.
-- Marquee finals rest on 8-9 finals a season, so single seasons swing widely.
-- "Top-20" means ranked 1-20 going into the match. Players move in and out within a season, so "per top-20 player" averages the matches each player played while ranked top 20.
-- "Masters main-draw places" count each player once per event, by ranking at the event (qualifiers included).
-- Workload counts tour-level main-draw matches only (Grand Slams, Masters 1000, ATP 250/500, Finals). It excludes Davis Cup, Challengers and exhibitions.
-- The season finale is coded inconsistently in the source (e.g. 2023 Tour Finals as `A`), so it is reclassified by name; NextGen Finals (under-21) are excluded.
-- "Top-4 seeds out in first match" uses tournament seeding and each seed's first match played (after any bye).
-- 2020 was shortened by COVID and should be read with care.
-- This is a baseline, not a causal test of the 2028 reforms. They can only be judged once that season's data exists.
-
-## What I would add next
-- Top-20 players' entries at 250 events in the weeks after an early Masters loss (the behaviour the ranking change targets).
-- Prize money for players ranked 51-100, the financial side of the access trade-off.
-- Match minutes per player as a better load measure than match counts.
-- Off-season length per player.
-
-## Data and credit
-Match data: Jeff Sackmann's ATP match data, licensed CC BY-NC-SA 4.0, via the [tennis-atp-data](https://github.com/farhadGithub/tennis-atp-data) mirror (the original `JeffSackmann/tennis_atp` repository is no longer available). Latest full season in public data: 2024 (I found no complete, trustworthy public 2025 file).
-This project is non-commercial and independent; it is not ATP data or analysis.
-
-Author: Gana Cariappa
+---
+Data: Jeff Sackmann's ATP match data (CC BY-NC-SA 4.0), via the
+[tennis-atp-data](https://github.com/farhadGithub/tennis-atp-data) mirror. Independent, non-commercial analysis;
+not ATP data. Author: Gana Cariappa.

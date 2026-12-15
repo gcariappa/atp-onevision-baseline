@@ -308,6 +308,8 @@ METHOD = [
     "Marquee finals rest on 8-9 finals a season, so single seasons swing widely.",
     "'Top-20' is ranking at match time; players move in and out within a season. Masters places count each "
     "player once per event (qualifiers included).",
+    "Monte Carlo is not mandatory under the rules (it counts toward the 500 commitment) but is included here "
+    "as a Masters event.",
     "No reliable public 2025 data yet. This is a baseline, not a test of the 2028 reforms.",
 ]
 CONTEXT = [
@@ -315,9 +317,10 @@ CONTEXT = [
     "missed Canada and Cincinnati. Shanghai was not held in 2020-22. Both pull 2022's load figures down.",
     "2023: Rafael Nadal, injured (hip), played no Masters events. 2024: Djokovic missed five, including after knee "
     "surgery in June.",
-    "Veterans can opt out: a long-standing ATP rule lifts the Masters commitment for players with 600+ matches, "
-    "12+ years on tour and aged 31+. Averages mix them with players who must play, and the 2028 rules will "
-    "affect the two groups differently.",
+    "The rules push top players to enter: under the 2026 rulebook, top-30 players must play every Masters they are "
+    "accepted into plus four ATP 500s, and each Masters missed cuts their share of a $21.5m bonus pool by 25%.",
+    "The veteran opt-out is closing: reduced commitments for 600+ matches, 12+ years on tour and age 31+ now apply "
+    "only to players who earned them by the end of 2022.",
     "Even against 2018-19, when all nine events were held, top-20 players entered more Masters in 2023-24 "
     "(about 6.6 v 5.2 a season), so the rise is not only Shanghai's return.",
 ]
@@ -330,6 +333,11 @@ def charts(pm, fm):
     def access(ax):
         bar(ax, pm["masters_places_rank51_100_per_event"], "Masters places for players ranked 51-100",
             "Main-draw places per event")
+        mark_expansion(ax)
+
+    def entries(ax):
+        bar(ax, pm["top20_masters_entries_per_player"], "Masters events entered per top-20 player",
+            "Per season, while ranked top 20", "{:.1f}")
         mark_expansion(ax)
 
     def top20(ax):
@@ -346,8 +354,7 @@ def charts(pm, fm):
                                    "Per season, while ranked top 20")),
         ("Overplay", lambda ax: line(ax, pm["ret_wo_rate_pct"], "Masters matches ending early",
                                     "Retirement or walkover, % of matches", fmt="{:.1f}")),
-        ("Matchups", lambda ax: bar(ax, fm["top10_in_qf_per_event"], "Top-10 players in quarter-finals",
-                                   "Average per Masters event", "{:.1f}")),
+        ("Overplay", entries),
         ("Matchups", lambda ax: line(ax, fm["top4_seed_first_match_loss_pct"], "Top-4 seeds out in first match",
                                     "% of top-4 seeds at Masters events")),
     ]
