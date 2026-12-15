@@ -1,18 +1,18 @@
-# Do the best players meet at the biggest events?
+# Less overplay, bigger matchups: where the Tour starts from
 
 An independent baseline for the ATP's OneVision reforms (approved November 2026, live from 2028), built from
-public 2015-2024 tour-level match data. It looks at the Tour through two lenses:
+public 2015-2024 tour-level match data. It measures where the Tour starts on OneVision's two aims:
 
-- **Players:** workload and availability, which OneVision's ranking changes aim to protect.
-- **Fans:** whether the stars meet at the business end of Masters 1000 events, which OneVision says drives fan interest.
+- **Less overplay:** top players' workload and availability, which OneVision's ranking changes aim to protect.
+- **Bigger matchups:** whether the stars meet at the business end of Masters 1000 events, which OneVision says drives fan interest.
 
 ## Headline findings (2015-2024)
-**Players**
+**Less overplay? Player workload**
 - Top-20 players' 250/500 matches fell from about 17 a season (2015-17) to 13-14 (2018-19), then rose to 19 in 2023 and 16 in 2024. OneVision's cap on 250 results counting is aimed at part of this load.
 - Retirements and walkovers end about 3% of Masters matches, peaking at 4.0% in 2023.
 
-**Fans**
-- Top-20 v top-20 matches per Masters event fell from 11 (2015) to 4 (2021) and have recovered only to 8 (2022-24).
+**Bigger matchups? What fans see**
+- Top-20 v top-20 matchups per Masters event fell from 11 (2015) to 4 (2021) and have recovered only to 8 (2022-24).
 - 31% of Masters finals in 2022-24 were top-10 v top-10, vs 63% in 2015-17.
 
 ## Output

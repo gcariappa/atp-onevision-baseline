@@ -34,9 +34,9 @@ def main():
     sec.page_width, sec.page_height = Cm(21), Cm(29.7)
     sec.left_margin = sec.right_margin = Cm(1.6); sec.top_margin = sec.bottom_margin = Cm(1.3)
 
-    run(para(doc, 2), "Do the best players meet at the biggest events?", 17, True, font="Georgia")
-    run(para(doc, 1), f"A baseline for the ATP's OneVision reforms, from {pm.index.min()}-{pm.index.max()} "
-        "tour-level match data", 10)
+    run(para(doc, 2), "Less overplay, bigger matchups: where the Tour starts from", 17, True, font="Georgia")
+    run(para(doc, 1), f"A pre-2028 baseline for OneVision's two aims, player welfare and fan engagement, from "
+        f"{pm.index.min()}-{pm.index.max()} tour-level match data", 10)
     run(para(doc, 8), "Gana Cariappa  |  Independent analysis of public data", 8, color=SOFT)
     for head, lines in findings(pm, fm).items():
         run(para(doc, 2), head.upper(), 8, True, ACCENT)
@@ -46,10 +46,10 @@ def main():
     for i in range(6):
         cell = t.cell(i // 2, i % 2)
         cell.paragraphs[0].add_run().add_picture(str(a.out / "charts" / f"chart_{i+1}.png"), width=Cm(8.6))
-    run(para(doc, 2), "WHAT I WOULD TRACK FROM 2028", 8, True, ACCENT)
-    for ln in ["Top-20 entries at 250s in the weeks after an early Masters loss (the behaviour the ranking change targets)",
-               "Minutes on court per top-20 player, a better load measure than match counts",
-               "Top-20 v top-20 matches and marquee finals per Masters event, the fan-facing outcome"]:
+    run(para(doc, 2), "HOW I WOULD TRACK BOTH AIMS FROM 2028", 8, True, ACCENT)
+    for ln in ["Overplay: top-20 entries at 250s in the weeks after an early Masters loss (what the 250 cap targets)",
+               "Overplay: minutes on court per top-20 player, a better load measure than match counts",
+               "Matchups: top-20 v top-20 matchups and marquee finals per Masters event"]:
         run(para(doc, 1), "–  " + ln, 8.5)
     run(para(doc, 0), "Data: Jeff Sackmann ATP match data (CC BY-NC-SA 4.0). Rankings and seeds at match time; "
         "retirements and walkovers from score text. 2020 (grey) shortened by COVID. Not ATP data.", 6.5, color=SOFT)
