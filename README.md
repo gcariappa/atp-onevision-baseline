@@ -33,11 +33,22 @@ about 42% more.
 
 <p><img src="outputs/charts/chart_2.png" width="49%" alt="Masters places for players ranked 51-100"></p>
 
-### 4. What can be tested now, and what has to wait for 2028
-Top players' load grew because they enter more events, which the bonus rules reward. Replaying past seasons under
-the 2028 ranking rules would show which entries the new rules would stop rewarding, for example 250s played after an
-early Masters loss. How players actually respond, and whether the extra places for players ranked 51-100 hold, can
-only be seen from 2028.
+### 4. What changes in 2028, and what can be tested now
+**What OneVision changes from 2028** (as announced by the ATP in December 2026):
+- Skipping a Masters event will cost ranking points outright: 250 and 500 results can no longer stand in for it.
+- Only a limited number of 250 results will count towards top players' rankings.
+- Deep runs at big events will earn more ranking points.
+- Each tournament category gets its own dedicated weeks in the calendar.
+- A 10th Masters event, in Saudi Arabia.
+- More money for players: $350m+ in total compensation, a $50m bonus pool and a $25m year-end bonus that requires taking part in enough events.
+
+**What I can test now.** Today a top player can play several 250s and count all of those points. From 2028 only some
+will count, so the extra ones add matches without adding ranking points. Replaying 2023-24 under the 2028 rules
+would show how many of top players' 250 matches would stop earning them points, and so how much of today's load the
+new rules actually target.
+
+**What has to wait for 2028.** Whether players actually enter fewer events, and whether players ranked 51-100 keep
+their extra Masters places.
 
 ## Real-world context behind the numbers
 - **2022 was unusual.** Djokovic missed four Masters events (unable to enter the US unvaccinated) and Shanghai
@@ -56,5 +67,6 @@ Sources and the full list of top players' absences are in [the detail page](docs
 ---
 Data: Jeff Sackmann's ATP match data (CC BY-NC-SA 4.0), via the
 [tennis-atp-data](https://github.com/farhadGithub/tennis-atp-data) mirror. Independent, non-commercial analysis;
-not ATP data. 
+not ATP data.
+
 Author: Gana Cariappa.
