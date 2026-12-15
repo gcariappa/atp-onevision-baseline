@@ -1,11 +1,16 @@
 # Less overplay, bigger matchups: where the Tour starts from
 
-An independent baseline for the ATP's OneVision reforms (approved November 2026, live from 2028), built from
-public 2015-2024 tour-level match data. It measures where the Tour starts on OneVision's two aims, and the trade-off between them:
+OneVision, the ATP's reform plan that takes effect in 2028, sets out to cut overplay and to give fans more of
+the top players facing each other at the biggest events. Before 2028 changes anything, I wanted a clear picture
+of where the Tour stands on both, using public 2015-2024 match data.
 
-- **Less overplay:** top players' workload and availability, which OneVision's ranking changes aim to protect.
-- **Bigger matchups:** whether the stars meet at the business end of Masters 1000 events. In the ATP's own words from its "What is OneVision?" video, "fans want to see the best players playing in the best venues in the best events."
-- **The trade-off:** the 2023 Masters expansion (12-day events, 96-player draws) added matches at the top, but opened main-draw places to players ranked 51-100. The ATP's video makes both points; this project measures them.
+I looked at three things:
+
+- **Overplay:** how much top-20 players play, and how often Masters matches end early.
+- **Matchups:** how often top players meet in the late rounds and finals of Masters events. This is the core
+  of the ATP's own pitch: it wants the best players in the best events.
+- **The trade-off:** the 2023 Masters expansion gave more main-draw places to lower-ranked players. I checked
+  whether it also added load for the top players.
 
 ## Headline findings (2015-2024)
 **Less overplay? Player workload**
