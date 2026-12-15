@@ -323,6 +323,9 @@ CONTEXT = [
     "accepted into plus four ATP 500s, and each Masters missed cuts their share of a $21.5m bonus pool by 25%.",
     "The veteran opt-out is closing: reduced commitments for 600+ matches, 12+ years on tour and age 31+ now apply "
     "only to players who earned them by the end of 2022.",
+    "Marquee finals: 2015 was the Big Four's peak (Djokovic reached 8 of 9 finals), and by 2022-24 rising players "
+    "were still climbing the rankings (Alcaraz won Miami 2022 ranked 16). Finalists ranked outside the top 10 rose "
+    "from 22% to 35%, so ranking at the time understates star power.",
     "Even against 2018-19, when all nine events were held, top-20 players entered more Masters in 2023-24 "
     "(about 6.6 v 5.2 a season), so the rise is not only Shanghai's return.",
 ]

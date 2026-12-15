@@ -45,6 +45,7 @@ while keeping the extra places that players ranked 51-100 gained?
 - **The rules push top players to enter.** Under the 2026 rulebook, top-30 players must play every Masters event
   they are accepted into, plus four ATP 500s. Each Masters event missed cuts their share of a $21.5m bonus pool
   by 25%.
+- **Marquee finals are partly an era effect.** 2015 was the Big Four's peak (Djokovic reached 8 of 9 Masters finals). By 2022-24, rising players were still climbing the rankings: Alcaraz won Miami 2022 ranked 16, Rune won Paris 2022 ranked 18. Finalists ranked outside the top 10 rose from 22% (2015-17) to 35% (2022-24), so ranking at the time understates star power.
 - **The rise is real.** Even against 2018-19, when all nine events were held, top-20 players entered more
   Masters events in 2023-24 (6.6 v 5.2 a season).
 
