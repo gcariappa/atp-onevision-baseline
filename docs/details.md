@@ -61,17 +61,14 @@ Averages hide who was missing and why. `outputs/top5_masters_absences.csv` lists
 
 ## Output
 - `outputs/onevision_one_pager.pdf`: three pages. Page 1 = findings and the four key charts; page 2 = supporting charts, real-world context and what I would track from 2028; page 3 = method, limits and top players' absences
-- `outputs/onevision_one_pager.png`, `outputs/onevision_page2.png`, `outputs/onevision_page3.png`: the pages as images
-- `outputs/onevision_one_pager.docx`: editable Word version (text editable, charts as images in `outputs/charts/`)
 - `outputs/player_metrics.csv`, `outputs/fan_metrics.csv`: season tables
 - `outputs/expansion_test.csv`: the expansion-or-generation check
 - `outputs/top5_masters_absences.csv`: Masters events missed by each top-5 player, by season
 
-## Run it (from the repository root)
+## Reproduce it
 ```bash
 git clone https://github.com/farhadGithub/tennis-atp-data.git
 pip install -r requirements.txt
 python src/analysis.py --data tennis-atp-data/data/raw
-python src/build_docx.py --out outputs   # optional: editable Word version
 ```
 
