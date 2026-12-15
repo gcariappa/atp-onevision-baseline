@@ -6,7 +6,7 @@
 **Less overplay? Player workload**
 - Top-20 players' tour-level matches rose from 39 a season in 2022 to 44 in 2023 and 42 in 2024. At Masters events, the rise came from entering more events (5.2 a season in 2022, 7.1 in 2023, helped by Shanghai's return), not from deeper runs: matches per event stayed at 2.5-2.9.
 - Bigger draws added little load at the top: at the three events that expanded in 2023, top-20 players' matches per event rose by 0.12, vs 0.03 at unchanged events (a difference of about 0.1 a match). See `outputs/expansion_test.csv`.
-- Top-20 players' 250/500 matches fell from about 17 a season (2015-17) to 13-14 (2018-19), then rose to 19 in 2023 and 16 in 2024. OneVision's cap on 250 results counting is aimed at part of this load.
+- Top-20 players' 250/500 matches fell from about 17 a season (2015-17) to 12-14 (2018-19), then rose to 18 in 2023 and 14 in 2024 (team cups excluded). OneVision's cap on 250 results counting is aimed at part of this load.
 - Retirements and walkovers end about 3% of Masters matches, peaking at 4.0% in 2023.
 
 **Bigger matchups? What fans see**
@@ -15,7 +15,7 @@
 
 **The trade-off: who gains from the expansion**
 - Players ranked 51-100 took about 25 main-draw places per Masters event in 2023-24, vs 18 in 2015-22 (about 42% more). The bigger draws mostly added matches below the top 20, not for it.
-- What can be tested now: replaying past seasons under the 2028 ranking rules would show which entries the new rules would stop rewarding. How players respond, and whether the extra places for players ranked 51-100 hold, can only be seen from 2028.
+- Tested now: with a cap of 2-4 counting 250 results, 18-51% of top-20 players in 2023-24 play more 250s than the cap, but the excess is only 0.5-2 matches a player a season, out of about 43. The cap alone will not cut much load; Masters participation is the bigger lever. See `outputs/cap_test_250.csv`.
 
 ## How the Masters expanded
 Indian Wells and Miami already ran 96-player draws over about 12 days. From 2023, Madrid, Rome and Shanghai
@@ -47,6 +47,7 @@ Averages hide who was missing and why. `outputs/top5_masters_absences.csv` lists
 - "Top-20" means ranked 1-20 going into the match. Players move in and out within a season, so "per top-20 player" averages the matches each player played while ranked top 20.
 - "Masters main-draw places" count each player once per event, by ranking at the event (qualifiers included).
 - Workload counts tour-level main-draw matches only (Grand Slams, Masters 1000, ATP 250/500, Finals). It excludes Davis Cup, Challengers and exhibitions.
+- Team events (Laver Cup, ATP Cup, United Cup) are coded as 250/500 in the source. They are counted in total load but not as 250/500 matches. ATP 500s are identified by name.
 - The season finale is coded inconsistently in the source (e.g. 2023 Tour Finals as `A`), so it is reclassified by name; NextGen Finals (under-21) are excluded.
 - "Top-4 seeds out in first match" uses tournament seeding and each seed's first match played (after any bye).
 - 2020 was shortened by COVID and should be read with care.
@@ -63,6 +64,7 @@ Averages hide who was missing and why. `outputs/top5_masters_absences.csv` lists
 - `outputs/onevision_one_pager.pdf`: three pages. Page 1 = findings and the four key charts; page 2 = supporting charts, real-world context and what I would track from 2028; page 3 = method, limits and top players' absences
 - `outputs/player_metrics.csv`, `outputs/fan_metrics.csv`: season tables
 - `outputs/expansion_test.csv`: the expansion-or-generation check
+- `outputs/cap_test_250.csv`: replay of a 2, 3 or 4 cap on counting 250 results
 - `outputs/top5_masters_absences.csv`: Masters events missed by each top-5 player, by season
 
 ## Reproduce it

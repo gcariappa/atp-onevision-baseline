@@ -27,6 +27,9 @@ COLS = ["tourney_id", "tourney_name", "tourney_level", "tourney_date", "round",
         "winner_id", "winner_name", "winner_rank", "winner_seed", "loser_id",
         "loser_name", "loser_rank", "loser_seed", "score", "minutes"]
 LEVELS = {"G": "Grand Slam", "M": "Masters 1000", "A": "ATP 250/500", "F": "Finals"}
+# ATP 500 events in 2015-2024 (names as in the source data); Astana was a 500 in 2022 only
+FIVE_HUNDREDS = {"Rotterdam", "Rio De Janeiro", "Dubai", "Acapulco", "Barcelona", "Queen's Club", "Halle",
+                 "Hamburg", "Washington", "Beijing", "Tokyo", "Vienna", "Basel"}
 ROUND_ORDER = {"R128": 0, "R64": 1, "R32": 2, "R16": 3, "QF": 4, "SF": 5, "F": 6}
 
 SANS, SERIF = "Liberation Sans", "Liberation Serif"
@@ -52,6 +55,14 @@ def load(data_dir: Path, start: int, end: int) -> pd.DataFrame:
     name = df["tourney_name"].fillna("")
     df.loc[name.str.contains("Tour Finals|ATP Finals|Masters Cup", case=False), "tourney_level"] = "F"
     df = df[df["tourney_level"].isin(LEVELS)].copy()
+    # split the source's single "A" level into 500s, 250s and team events (team cups are not 250/500 events)
+    name = df["tourney_name"].fillna("")
+    team = name.str.contains("Laver Cup|ATP Cup|United Cup", case=False)
+    is500 = name.isin(FIVE_HUNDREDS) | ((name == "Astana") & (df["season"] == 2022))
+    df["cat"] = df["tourney_level"]
+    df.loc[df["tourney_level"].eq("A") & team, "cat"] = "T"
+    df.loc[df["tourney_level"].eq("A") & ~team & is500, "cat"] = "500"
+    df.loc[df["tourney_level"].eq("A") & ~team & ~is500, "cat"] = "250"
     df["score"] = df["score"].fillna("")
     df["ret_wo"] = df["score"].str.contains("RET|W/O")
     df["w_top"] = df["winner_rank"] <= TOP
@@ -73,12 +84,14 @@ def player_metrics(df: pd.DataFrame) -> pd.DataFrame:
         "ret_wo_rate_pct": 100 * g["ret_wo"].mean(),
     })
     p = pd.concat([
-        df[["season", "tourney_level", "winner_id", "winner_rank"]].set_axis(["season", "lvl", "pid", "rank"], axis=1),
-        df[["season", "tourney_level", "loser_id", "loser_rank"]].set_axis(["season", "lvl", "pid", "rank"], axis=1),
+        df[["season", "cat", "winner_id", "winner_rank"]].set_axis(["season", "lvl", "pid", "rank"], axis=1),
+        df[["season", "cat", "loser_id", "loser_rank"]].set_axis(["season", "lvl", "pid", "rank"], axis=1),
     ])
     p = p[p["rank"] <= TOP]
     per = p.groupby(["season", "pid", "lvl"]).size().unstack(fill_value=0)
-    out["top20_250_500_matches"] = per.get("A", 0).groupby("season").mean()
+    out["top20_250_500_matches"] = (per.get("500", 0) + per.get("250", 0)).groupby("season").mean()
+    out["top20_250_matches"] = per.get("250", 0).groupby("season").mean()
+    out["top20_team_matches"] = per.get("T", 0).groupby("season").mean()
     out["top20_masters_matches"] = per.get("M", 0).groupby("season").mean()
     out["top20_slam_matches"] = per.get("G", 0).groupby("season").mean()
     out["top20_finals_matches"] = per.get("F", 0).groupby("season").mean()
@@ -133,6 +146,35 @@ def absences(df: pd.DataFrame, top: int = 5) -> pd.DataFrame:
                          "events_held": len(events),
                          "missed": len(missed), "missed_events": ", ".join(missed)})
     return pd.DataFrame(rows).sort_values(["season", "missed", "best_rank"], ascending=[True, False, True])
+
+
+def cap_test(df: pd.DataFrame, caps=(2, 3, 4)) -> pd.DataFrame:
+    """Replay a cap on counting 250 results. For each top-20 player-season, the 250 events beyond the cap are the
+    ones with the fewest matches (a proxy for the lowest-scoring results, which a 'best N' cap would drop).
+    Returns, per season and cap: share of top-20 players over the cap, and matches that would earn no points."""
+    a = df[df["cat"] == "250"]
+    e = pd.concat([
+        a[["season", "tourney_id", "winner_id", "winner_rank"]].set_axis(["season", "t", "pid", "rank"], axis=1),
+        a[["season", "tourney_id", "loser_id", "loser_rank"]].set_axis(["season", "t", "pid", "rank"], axis=1),
+    ])
+    ev = e.groupby(["season", "pid", "t"]).agg(n=("rank", "size"), rank=("rank", "min")).reset_index()
+    ev = ev[ev["rank"] <= TOP]
+    players = pd.concat([df[["season", "winner_id", "winner_rank"]].set_axis(["season", "pid", "rank"], axis=1),
+                         df[["season", "loser_id", "loser_rank"]].set_axis(["season", "pid", "rank"], axis=1)])
+    n_players = players[players["rank"] <= TOP].groupby("season")["pid"].nunique()
+    rows = []
+    for (season, pid), g in ev.groupby(["season", "pid"]):
+        n = g["n"].sort_values(ascending=False).tolist()
+        for cap in caps:
+            rows.append({"season": season, "pid": pid, "cap": cap, "events": len(n),
+                         "over": int(len(n) > cap), "lost_matches": sum(n[cap:])})
+    r = pd.DataFrame(rows)
+    out = r.groupby(["season", "cap"]).agg(players_over=("over", "sum"), lost_matches=("lost_matches", "sum"),
+                                           events_250=("events", "sum")).reset_index()
+    out["top20_players"] = out["season"].map(n_players)
+    out["pct_players_over"] = (100 * out["players_over"] / out["top20_players"]).round(0)
+    out["lost_matches_per_player"] = (out["lost_matches"] / out["top20_players"]).round(1)
+    return out
 
 
 def expansion_test(df: pd.DataFrame) -> pd.DataFrame:
@@ -227,7 +269,8 @@ def mark_expansion(ax, label=True):
 def stacked(ax, pm, title, sub):
     parts = [("Masters 1000", pm["top20_masters_matches"], ACCENT),
              ("Grand Slams", pm["top20_slam_matches"], INK),
-             ("250/500 + Finals", pm["top20_250_500_matches"] + pm["top20_finals_matches"], LIGHT)]
+             ("Other tour events", pm["top20_250_500_matches"] + pm["top20_finals_matches"]
+              + pm["top20_team_matches"], LIGHT)]
     bottom = pd.Series(0.0, index=pm.index)
     for name, vals, c in parts:
         bars = ax.bar(pm.index, vals, bottom=bottom, color=c, width=0.7, label=name, zorder=2)
@@ -286,10 +329,10 @@ def findings(pm, fm, et):
             f"Players ranked 51-100 took about {acc_post:.0f} main-draw places per Masters event in 2023-24, vs "
             f"{acc_pre:.0f} in 2015-22 (about {100 * (acc_post / acc_pre - 1):.0f}% more). The bigger draws mostly "
             f"added matches below the top 20, not for it.",
-            "What can be tested now: top-20 players' load grew because they enter more events, which the bonus rules "
-            "reward. Replaying past seasons under the 2028 ranking rules would show which entries the new rules "
-            "would stop rewarding. How players actually respond, and whether the extra places for players ranked "
-            "51-100 hold, can only be seen from 2028.",
+            "Tested now: replaying 2023-24 with a cap of 2-4 counting 250 results, 18-51% of top-20 players play more "
+            "250s than the cap, but the excess is only 0.5-2 matches a player a season, out of about 43. The cap alone "
+            "will not cut much load; Masters participation, which the bonus rules reward, is the bigger lever. How "
+            "players respond, and whether the places for players ranked 51-100 hold, can only be seen from 2028.",
         ],
     }
 
@@ -310,6 +353,9 @@ METHOD = [
     "Marquee finals rest on 8-9 finals a season, so single seasons swing widely.",
     "'Top-20' is ranking at match time; players move in and out within a season. Masters places count each "
     "player once per event (qualifiers included).",
+    "The 250 cap test uses caps of 2-4 because the exact number is not used here; it treats the 250s with the "
+    "fewest matches as the results that would stop counting.",
+    "Team events (Laver Cup, ATP Cup, United Cup) are counted in total load but not as 250/500 matches.",
     "Monte Carlo is not mandatory under the rules (it counts toward the 500 commitment) but is included here "
     "as a Masters event.",
     "No reliable public 2025 data yet. This is a baseline, not a test of the 2028 reforms.",
@@ -482,6 +528,7 @@ def main():
     df = load(a.data, a.start, a.end)
     pm, fm, et = player_metrics(df), fan_metrics(df), expansion_test(df)
     et.to_csv(a.out / "expansion_test.csv")
+    cap_test(df).to_csv(a.out / "cap_test_250.csv", index=False)
     ab = absences(df)
     ab.to_csv(a.out / "top5_masters_absences.csv", index=False)
     pm.to_csv(a.out / "player_metrics.csv")

@@ -84,7 +84,7 @@ def main():
         vals = [r["season"], r["player"], r["best_rank"], f"{r['missed']} of {r['events_held']}",
                 "All of them" if r["missed"] == r["events_held"] else r["missed_events"]]
         for c, v in zip(cells, vals):
-            run(c.paragraphs[0], str(v), 7.5)
+            run(c.paragraphs[0], str(v), 7)
     t.autofit = False
     for row in t.rows:
         for c, w in zip(row.cells, (1.3, 3.6, 1.5, 1.5, 10.0)):

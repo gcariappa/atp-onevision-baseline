@@ -42,10 +42,17 @@ about 42% more.
 - A 10th Masters event, in Saudi Arabia.
 - More money for players: $350m+ in total compensation, a $50m bonus pool and a $25m year-end bonus that requires taking part in enough events.
 
-**What I can test now.** Today a top player can play several 250s and count all of those points. From 2028 only some
-will count, so the extra ones add matches without adding ranking points. Replaying 2023-24 under the 2028 rules
-would show how many of top players' 250 matches would stop earning them points, and so how much of today's load the
-new rules actually target.
+**What I tested now.** Today a top player can count every 250 result. From 2028 only some will count, so extra
+250s add matches without adding ranking points. Replaying 2023-24 with a cap of 2, 3 or 4 counting 250 results:
+
+| Cap | Top-20 players over the cap | Matches that would stop earning points, per player a season |
+|---|---|---|
+| 2 | 51% | 2.0 |
+| 3 | 34% | 1.0 |
+| 4 | 18% | 0.5 |
+
+Top-20 players play about 43 tour-level matches a season, so the cap on its own touches only 1-5% of their load.
+The bigger lever is Masters participation, which the bonus rules reward. Full table: `outputs/cap_test_250.csv`.
 
 **What has to wait for 2028.** Whether players actually enter fewer events, and whether players ranked 51-100 keep
 their extra Masters places.
