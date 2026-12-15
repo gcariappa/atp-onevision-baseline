@@ -291,44 +291,40 @@ def stacked(ax, pm, title, sub):
     mark_expansion(ax, label=False)
 
 
+PRE, POST = (2015, 2019), (2023, 2024)  # pre-COVID with all nine Masters held v after the 2023 expansion
+
+
 def findings(pm, fm, et):
-    b = pm.index.max()
-    a = pm.index.min()
-    mu = pm["top20_v_top20_per_event"].drop(2020, errors="ignore")
-    lo = pm["top20_250_500_matches"]
-    tot = pm["top20_total_matches"]
-    ent = pm["top20_masters_entries_per_player"]
-    per = pm["top20_matches_per_masters_entry"].drop(2020, errors="ignore")
-    early = lo.loc[[y for y in (2015, 2016, 2017) if y in lo.index]].mean()
-    peak_y = lo.loc[lo.index >= 2021].idxmax()
-    mq = fm["marquee_final_pct"]
-    acc = pm["masters_places_rank51_100_per_event"]
-    acc_pre = acc.loc[(acc.index <= 2022) & (acc.index != 2020)].mean()
-    acc_post = acc.loc[acc.index >= 2023].mean()
+    """Every before/after comparison uses the same windows: 2015-19 v 2023-24."""
+    pre = lambda s: s.loc[PRE[0]:PRE[1]].mean()
+    post = lambda s: s.loc[POST[0]:POST[1]].mean()
+    tot, ent = pm["top20_total_matches"], pm["top20_masters_entries_per_player"]
+    per, lo = pm["top20_matches_per_masters_entry"], pm["top20_250_500_matches"]
+    rw, mu = pm["ret_wo_rate_pct"], pm["top20_v_top20_per_event"]
+    mq, acc = fm["marquee_final_pct"], pm["masters_places_rank51_100_per_event"]
     did = et.loc["expanded", "change"] - et.loc["unchanged", "change"]
+    w = "2015-19 v 2023-24"
     return {
         "Less overplay? Player workload": [
-            f"Top-20 players' tour-level matches rose from {tot.loc[2022]:.0f} a season in 2022 to "
-            f"{tot.loc[2023]:.0f} in 2023 and {tot.loc[b]:.0f} in {b}. At Masters events, the rise came from "
-            f"entering more events ({ent.loc[2022]:.1f} a season in 2022, {ent.loc[2023]:.1f} in 2023, helped by "
-            f"Shanghai's return), not from deeper runs: matches per event stayed at {per.min():.1f}-{per.max():.1f}.",
+            f"Comparing {w}: top-20 players' tour-level matches rose from {pre(tot):.0f} to {post(tot):.0f} a season. "
+            f"The rise came from entering more Masters events ({pre(ent):.1f} to {post(ent):.1f} a season), not "
+            f"from deeper runs ({pre(per):.1f} to {post(per):.1f} matches per event).",
             f"Bigger draws added little load at the top: at the three events that expanded in 2023, top-20 "
             f"players' matches per event rose by {et.loc['expanded', 'change']:.2f}, vs "
             f"{et.loc['unchanged', 'change']:.2f} at unchanged events (a difference of about {did:.1f} a match).",
-            f"Top-20 players' 250/500 matches fell from about {early:.0f} a season (2015-17) to "
-            f"{lo.loc[2019]:.0f}-{lo.loc[2018]:.0f} (2018-19), then rose to {lo.loc[peak_y]:.0f} in {peak_y} "
-            f"and {lo.loc[b]:.0f} in {b}. OneVision's cap on 250 results counting is aimed at part of this load.",
+            f"Their 250/500 matches barely changed ({pre(lo):.0f} v {post(lo):.0f} a season), and retirements and "
+            f"walkovers stayed at about {pre(rw):.0f}% of Masters matches.",
         ],
         "Bigger matchups? What fans see": [
-            f"Top-20 v top-20 matchups per Masters event fell from {mu.max():.0f} ({mu.idxmax()}) to "
-            f"{mu.min():.0f} ({mu.idxmin()}) and have recovered only to {mu.loc[mu.index >= b-2].mean():.0f}.",
-            f"{mq.loc[mq.index >= b-2].mean():.0f}% of Masters finals in {b-2}-{b} were top-10 v top-10, "
-            f"vs {mq.loc[mq.index <= a+2].mean():.0f}% in {a}-{a+2}.",
+            f"Top-20 v top-20 matchups per Masters event are back to pre-COVID levels ({pre(mu):.0f} v "
+            f"{post(mu):.0f}), after dipping to {mu.loc[[2021, 2022]].mean():.0f} in 2021-22.",
+            f"Marquee finals fell: {post(mq):.0f}% of Masters finals in 2023-24 were top-10 v top-10, vs "
+            f"{pre(mq):.0f}% in 2015-19. Part of that is the end of the Big Four era (see page 2).",
         ],
         "The trade-off: who gains from the expansion": [
-            f"Players ranked 51-100 took about {acc_post:.0f} main-draw places per Masters event in 2023-24, vs "
-            f"{acc_pre:.0f} in 2015-22 (about {100 * (acc_post / acc_pre - 1):.0f}% more). The bigger draws mostly "
-            f"added matches below the top 20, not for it.",
+            f"Players ranked 51-100 took about {post(acc):.0f} main-draw places per Masters event in 2023-24, vs "
+            f"{pre(acc):.0f} in 2015-19 (about {100 * (post(acc) / pre(acc) - 1):.0f}% more). The bigger draws "
+            f"mostly added matches below the top 20, not for it.",
             "Tested now: replaying 2023-24 with a cap of 2-4 counting 250 results, 18-51% of top-20 players play more "
             "250s than the cap, but the excess is only 0.5-2 matches a player a season, out of about 43. The cap alone "
             "will not cut much load; Masters participation, which the bonus rules reward, is the bigger lever. How "
@@ -346,6 +342,8 @@ TRACK = [
 METHOD = [
     "Match counts are a proxy for load. Minutes on court and recovery days between matches are closer to it, "
     "but public minutes data is patchy.",
+    "One baseline throughout: every before/after comparison is 2015-19 v 2023-24, so no headline depends on a "
+    "chosen best or worst year.",
     "Expansion or generation? Tested by comparing matches per event at the three expanded events with "
     "unchanged events, before and after 2023. Two seasons after is a short window.",
     "Shanghai was not played in 2020-22, so any 2022-23 comparison mixes the expansion with its return.",
@@ -369,11 +367,11 @@ CONTEXT = [
     "accepted into plus four ATP 500s, and each Masters missed cuts their share of a $21.5m bonus pool by 25%.",
     "The veteran opt-out is closing: reduced commitments for 600+ matches, 12+ years on tour and age 31+ now apply "
     "only to players who earned them by the end of 2022.",
-    "Marquee finals: 2015 was the Big Four's peak (Djokovic reached 8 of 9 finals), and by 2022-24 rising players "
-    "were still climbing the rankings (Alcaraz won Miami 2022 ranked 16). Finalists ranked outside the top 10 rose "
-    "from 22% to 35%, so ranking at the time understates star power.",
-    "Even against 2018-19, when all nine events were held, top-20 players entered more Masters in 2023-24 "
-    "(about 6.6 v 5.2 a season), so the rise is not only Shanghai's return.",
+    "Marquee finals: 2015 was the Big Four's peak (Djokovic reached 8 of 9 finals), and later rising players were "
+    "still climbing the rankings (Alcaraz won Miami 2022 ranked 16). Finalists ranked outside the top 10 rose from "
+    "23% (2015-19) to 33% (2023-24), so ranking at the time understates star power.",
+    "The baseline is 2015-19, when all nine Masters events were held, so Shanghai's 2020-22 absence does not "
+    "drive the comparison. 2020-22 is shown but never used as a baseline.",
 ]
 FOOT = ("Data: Jeff Sackmann ATP match data (CC BY-NC-SA 4.0). Retirements and walkovers from score text. "
         "2020 (grey) shortened by COVID. Dashed line: Masters expansion (2023). Not ATP data.")

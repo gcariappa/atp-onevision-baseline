@@ -9,18 +9,19 @@ using public match data from 2015 to 2024.
 ## Four takeaways
 
 ### 1. Top players are playing more because they enter more events, not because draws got bigger
-Top-20 players averaged 44 tour-level matches in 2023 and 42 in 2024, up from 39 in 2022. They entered 7.1 Masters
-events in 2023, against 5.2 in 2018-19, but played no more matches per event. Bigger Masters draws added about
-0.1 of a match per event.
+All comparisons use the same windows: 2015-19 (before COVID, all nine Masters held) against 2023-24 (after the expansion).
+Top-20 players' tour-level matches rose from 40 to 43 a season. They entered more Masters events (5.5 to 6.6 a season)
+but played no more matches per event (2.7 to 2.8). Bigger Masters draws added about 0.1 of a match per event.
 
 <p>
 <img src="outputs/charts/chart_1.png" width="49%" alt="Tour-level matches per top-20 player">
 <img src="outputs/charts/chart_7.png" width="49%" alt="Masters events entered per top-20 player">
 </p>
 
-### 2. Fans are seeing fewer of the top players face each other
-Top-20 v top-20 matchups per Masters event fell from 11 in 2015 to 4 in 2021, and have only recovered to 8.
-Only 31% of Masters finals in 2022-24 were top-10 v top-10, against 63% in 2015-17.
+### 2. Top-v-top matchups have recovered, but marquee finals have not
+Top-20 v top-20 matchups per Masters event are back to pre-COVID levels (8 in both periods), after dipping to 6 in 2021-22.
+Finals are where fans lost out: 33% of Masters finals in 2023-24 were top-10 v top-10, against 60% in 2015-19, partly
+because the Big Four era ended.
 
 <p>
 <img src="outputs/charts/chart_3.png" width="49%" alt="Top-20 v top-20 matchups per Masters event">
@@ -65,9 +66,9 @@ their extra Masters places.
 - **The rules push top players to enter.** Under the 2026 rulebook, top-30 players must play every Masters event
   they are accepted into, plus four ATP 500s. Each Masters event missed cuts their share of a $21.5m bonus pool
   by 25%.
-- **Marquee finals are partly an era effect.** 2015 was the Big Four's peak (Djokovic reached 8 of 9 Masters finals). By 2022-24, rising players were still climbing the rankings: Alcaraz won Miami 2022 ranked 16, Rune won Paris 2022 ranked 18. Finalists ranked outside the top 10 rose from 22% (2015-17) to 35% (2022-24), so ranking at the time understates star power.
-- **The rise is real.** Even against 2018-19, when all nine events were held, top-20 players entered more
-  Masters events in 2023-24 (6.6 v 5.2 a season).
+- **Marquee finals are partly an era effect.** 2015 was the Big Four's peak (Djokovic reached 8 of 9 Masters finals). Later, rising players were still climbing the rankings: Alcaraz won Miami 2022 ranked 16, Rune won Paris 2022 ranked 18. Finalists ranked outside the top 10 rose from 23% (2015-19) to 33% (2023-24), so ranking at the time understates star power.
+- **One baseline, no cherry-picking.** 2015-19 had all nine Masters events, so Shanghai's 2020-22 absence does not
+  drive any comparison. 2020-22 is shown in the charts but never used as a baseline.
 
 Sources and the full list of top players' absences are in [the detail page](docs/details.md#real-world-context-full-with-sources).
 
