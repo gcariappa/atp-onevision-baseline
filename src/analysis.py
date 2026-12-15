@@ -1,15 +1,16 @@
 """OneVision baseline: less overplay, bigger matchups: where the Tour starts from.
 
-Two lenses on 2015-2024 ATP tour-level singles data:
+Three lenses on 2015-2024 ATP tour-level singles data:
   * Overplay: top players' workload and availability (part of what OneVision's ranking changes target)
   * Matchups: stars meeting at the business end of Masters 1000 events
+  * Trade-off: the 2023 Masters expansion added load at the top and main-draw places for players ranked 51-100
 
 Data: Jeff Sackmann's ATP match data (CC BY-NC-SA 4.0), via the public mirror
 https://github.com/farhadGithub/tennis-atp-data
 
 Usage:
     python src/analysis.py --data path/to/tennis-atp-data/data/raw
-Outputs land in ./outputs (CSV tables, PNG charts, one-page PDF).
+Outputs land in ./outputs (CSV tables, PNG charts, two-page PDF).
 """
 import argparse
 import textwrap
@@ -78,7 +79,18 @@ def player_metrics(df: pd.DataFrame) -> pd.DataFrame:
     p = p[p["rank"] <= TOP]
     per = p.groupby(["season", "pid", "lvl"]).size().unstack(fill_value=0)
     out["top20_250_500_matches"] = per.get("A", 0).groupby("season").mean()
+    out["top20_masters_matches"] = per.get("M", 0).groupby("season").mean()
+    out["top20_slam_matches"] = per.get("G", 0).groupby("season").mean()
+    out["top20_finals_matches"] = per.get("F", 0).groupby("season").mean()
     out["top20_total_matches"] = per.sum(axis=1).groupby("season").mean()
+    # the other side of the Masters expansion: main-draw places for players ranked 51-100
+    e = pd.concat([
+        m[["season", "tourney_id", "winner_id", "winner_rank"]].set_axis(["season", "t", "pid", "rank"], axis=1),
+        m[["season", "tourney_id", "loser_id", "loser_rank"]].set_axis(["season", "t", "pid", "rank"], axis=1),
+    ]).sort_values("rank").drop_duplicates(["t", "pid"])
+    mid = e[(e["rank"] > 50) & (e["rank"] <= 100)]
+    out["masters_entries_rank51_100"] = mid.groupby("season").size()
+    out["draw96_events"] = (m.groupby(["season", "tourney_id"]).size() > 90).groupby("season").sum()
     return out.round(2)
 
 
@@ -147,15 +159,58 @@ def line(ax, s, title, sub, ymin=0, fmt="{:.0f}"):
     style(ax, title, sub)
 
 
+LIGHT = "#8fbcb3"
+EXPANSION = 2022.5  # Madrid, Rome and Shanghai moved to 96-player draws in 2023
+
+
+def mark_expansion(ax, label=True):
+    ax.axvline(EXPANSION, color=SOFT, linestyle="--", linewidth=0.8, zorder=1)
+    if label:
+        ax.text(EXPANSION - 0.15, ax.get_ylim()[1] * 0.97, "Masters\nexpansion", ha="right", va="top",
+                fontsize=6, color=SOFT)
+
+
+def stacked(ax, pm, title, sub):
+    parts = [("Masters 1000", pm["top20_masters_matches"], ACCENT),
+             ("Grand Slams", pm["top20_slam_matches"], INK),
+             ("250/500 + Finals", pm["top20_250_500_matches"] + pm["top20_finals_matches"], LIGHT)]
+    bottom = pd.Series(0.0, index=pm.index)
+    for name, vals, c in parts:
+        bars = ax.bar(pm.index, vals, bottom=bottom, color=c, width=0.7, label=name, zorder=2)
+        for x, b in zip(pm.index, bars):
+            if x == 2020:
+                b.set_alpha(0.4)
+        if name == "Masters 1000":
+            for x, v in zip(pm.index, vals):
+                ax.text(x, v / 2, f"{v:.0f}", ha="center", va="center", fontsize=6, color="white", zorder=3)
+        bottom = bottom + vals
+    for x, v in zip(pm.index, bottom):
+        ax.text(x, v, f"{v:.0f}", ha="center", va="bottom", fontsize=6.5, color=INK)
+    ax.set_ylim(0, bottom.max() * 1.38)
+    ax.legend(loc="upper left", ncol=3, fontsize=6, frameon=False, handlelength=1, columnspacing=1,
+              borderaxespad=0.1)
+    style(ax, title, sub)
+    mark_expansion(ax, label=False)
+
+
 def findings(pm, fm):
     b = pm.index.max()
+    a = pm.index.min()
     mu = pm["top20_v_top20_per_event"].drop(2020, errors="ignore")
     lo = pm["top20_250_500_matches"]
+    tot, mas = pm["top20_total_matches"], pm["top20_masters_matches"]
     early = lo.loc[[y for y in (2015, 2016, 2017) if y in lo.index]].mean()
     peak_y = lo.loc[lo.index >= 2021].idxmax()
     mq = fm["marquee_final_pct"]
+    acc = pm["masters_entries_rank51_100"]
+    acc_pre = acc.loc[(acc.index <= 2022) & (acc.index != 2020)].mean()
+    acc_post = acc.loc[acc.index >= 2023].mean()
     return {
         "Less overplay? Player workload": [
+            f"Top-20 players' tour-level matches rose from {tot.loc[2022]:.0f} a season in 2022 to "
+            f"{tot.loc[2023]:.0f} in 2023 and {tot.loc[b]:.0f} in {b}. Most of the rise came from Masters matches "
+            f"({mas.loc[2022]:.0f} to {mas.loc[mas.index >= 2023].mean():.0f}), as three more events moved to "
+            f"96-player draws, back to {a}-{a+1} levels.",
             f"Top-20 players' 250/500 matches fell from about {early:.0f} a season (2015-17) to "
             f"{lo.loc[2019]:.0f}-{lo.loc[2018]:.0f} (2018-19), then rose to {lo.loc[peak_y]:.0f} in {peak_y} "
             f"and {lo.loc[b]:.0f} in {b}. OneVision's cap on 250 results counting is aimed at part of this load.",
@@ -166,70 +221,125 @@ def findings(pm, fm):
             f"Top-20 v top-20 matchups per Masters event fell from {mu.max():.0f} ({mu.idxmax()}) to "
             f"{mu.min():.0f} ({mu.idxmin()}) and have recovered only to {mu.loc[mu.index >= b-2].mean():.0f}.",
             f"{mq.loc[mq.index >= b-2].mean():.0f}% of Masters finals in {b-2}-{b} were top-10 v top-10, "
-            f"vs {mq.loc[mq.index <= pm.index.min()+2].mean():.0f}% in {pm.index.min()}-{pm.index.min()+2}.",
+            f"vs {mq.loc[mq.index <= a+2].mean():.0f}% in {a}-{a+2}.",
+        ],
+        "The trade-off: who gains from the expansion": [
+            f"Players ranked 51-100 took {acc.loc[2023]:.0f} Masters main-draw places in 2023 and "
+            f"{acc.loc[b]:.0f} in {b}, about {100 * (acc_post / acc_pre - 1):.0f}% more than the 2015-22 average "
+            f"of {acc_pre:.0f}. The same change that added load at the top opened doors below it.",
+            "The question for OneVision: can the 2028 ranking changes ease the top players' load without "
+            "giving back that access? The ATP says players ranked 50-100 can now play seven Masters main draws, "
+            "more than this data covers.",
         ],
     }
 
 
-def one_pager(pm, fm, out: Path):
-    fig = plt.figure(figsize=(8.27, 11.69))
-    L = 0.08
-    fig.text(L, 0.952, "Less overplay, bigger matchups: where the Tour starts from", fontsize=19,
-             family=SERIF, fontweight="bold", color=INK)
-    fig.text(L, 0.93, f"A pre-2028 baseline for OneVision's two aims, player welfare and fan engagement, from "
-             f"{pm.index.min()}-{pm.index.max()} tour-level match data", fontsize=9.5, color=INK)
+TRACK = [
+    "Overplay: top-20 entries at 250s in the weeks after an early Masters loss (what the 250 cap targets)",
+    "Overplay: minutes on court per top-20 player, a better load measure than match counts",
+    "Matchups: top-20 v top-20 matchups and marquee finals per Masters event",
+    "Trade-off: Masters main-draw places for players ranked 51-100, set against top-20 load",
+]
+METHOD = [
+    "Rankings and seeds are taken at match time. 'Per top-20 player' averages the matches each player "
+    "played while ranked top 20.",
+    "Masters main-draw places count each player once per event, by ranking at their first match "
+    "(qualifiers included).",
+    "Match counts miss match length, travel and exhibitions. Public minutes data is patchy.",
+    "No reliable public 2025 data yet, so changes since the end of 2024 are not covered.",
+]
+FOOT = ("Data: Jeff Sackmann ATP match data (CC BY-NC-SA 4.0). Retirements and walkovers from score text. "
+        "2020 (grey) shortened by COVID. Dashed line: Masters expansion (2023). Not ATP data.")
+
+
+def charts(pm, fm):
+    """(tag, draw) pairs. First four go on page 1, the rest on page 2."""
+    def access(ax):
+        bar(ax, pm["masters_entries_rank51_100"], "Masters places for players ranked 51-100",
+            "Main-draw places per season")
+        mark_expansion(ax)
+
+    def top20(ax):
+        bar(ax, pm["top20_v_top20_per_event"], "Top-20 v top-20 matchups", "Per Masters 1000 event")
+        mark_expansion(ax, label=False)
+
+    return [
+        ("Overplay", lambda ax: stacked(ax, pm, "Tour-level matches per top-20 player", "Per season, while ranked top 20")),
+        ("Trade-off", access),
+        ("Matchups", top20),
+        ("Matchups", lambda ax: bar(ax, fm["marquee_final_pct"], "Marquee Masters finals",
+                                   "Top-10 v top-10, % of finals")),
+        ("Overplay", lambda ax: bar(ax, pm["top20_250_500_matches"], "250/500 matches per top-20 player",
+                                   "Per season, while ranked top 20")),
+        ("Overplay", lambda ax: line(ax, pm["ret_wo_rate_pct"], "Masters matches ending early",
+                                    "Retirement or walkover, % of matches", fmt="{:.1f}")),
+        ("Matchups", lambda ax: bar(ax, fm["top10_in_qf_per_event"], "Top-10 players in quarter-finals",
+                                   "Average per Masters event", "{:.1f}")),
+        ("Matchups", lambda ax: line(ax, fm["top4_seed_first_match_loss_pct"], "Top-4 seeds out in first match",
+                                    "% of top-4 seeds at Masters events")),
+    ]
+
+
+def header(fig, L, title, sub):
+    fig.text(L, 0.952, title, fontsize=19, family=SERIF, fontweight="bold", color=INK)
+    fig.text(L, 0.93, sub, fontsize=9.5, color=INK)
     fig.text(L, 0.913, "Gana Cariappa  |  Independent analysis of public data", fontsize=7.5, color=SOFT)
     fig.add_artist(plt.Line2D([L, 1 - L], [0.903, 0.903], color=INK, linewidth=0.8))
 
-    y = 0.885
-    for head, lines in findings(pm, fm).items():
-        fig.text(L, y, head.upper(), fontsize=7.5, color=ACCENT, fontweight="bold")
-        y -= 0.004
-        for ln in lines:
-            for i, part in enumerate(textwrap.wrap(ln, 108)):
-                y -= 0.0145
-                fig.text(L, y, part, fontsize=8.5, color=INK)
-            y -= 0.006
-        y -= 0.016
 
-    grid = [
-        ("Overplay", lambda ax: bar(ax, pm["top20_250_500_matches"], "250/500 matches per top-20 player",
-                                   "Average per season, while ranked top 20")),
-        ("Overplay", lambda ax: line(ax, pm["ret_wo_rate_pct"], "Masters matches ending early",
-                                    "Retirement or walkover, % of matches", fmt="{:.1f}")),
-        ("Matchups", lambda ax: bar(ax, pm["top20_v_top20_per_event"], "Top-20 v top-20 matchups",
-                                "Per Masters 1000 event")),
-        ("Matchups", lambda ax: bar(ax, fm["marquee_final_pct"], "Marquee Masters finals",
-                                "Top-10 v top-10, % of finals")),
-        ("Matchups", lambda ax: bar(ax, fm["top10_in_qf_per_event"], "Top-10 players in quarter-finals",
-                                "Average per Masters event", "{:.1f}")),
-        ("Matchups", lambda ax: line(ax, fm["top4_seed_first_match_loss_pct"], "Top-4 seeds out in first match",
-                                 "% of top-4 seeds at Masters events")),
-    ]
-    w, h = 0.39, 0.14
+def section(fig, L, y, head, lines, width=110, size=8.5, step=0.0145, bullet=""):
+    fig.text(L, y, head.upper(), fontsize=7.5, color=ACCENT, fontweight="bold")
+    y -= 0.004
+    for ln in lines:
+        for k, part in enumerate(textwrap.wrap(ln, width)):
+            y -= step
+            fig.text(L, y, (bullet if k == 0 else " " * len(bullet) * 2) + part, fontsize=size, color=INK)
+        y -= 0.005
+    return y - 0.014
+
+
+def place(fig, grid, L, top, w=0.39, h=0.165, gap=0.09):
     for i, (tag, draw) in enumerate(grid):
         r, c = divmod(i, 2)
-        ax = fig.add_axes([L + c * (w + 0.06), 0.58 - r * (h + 0.075), w, h])
-        draw(ax); tag_axes(ax, tag)
+        ax = fig.add_axes([L + c * (w + 0.06), top - h - r * (h + gap), w, h])
+        draw(ax)
+        tag_axes(ax, tag)
 
-    fig.text(L, 0.10, "HOW I WOULD TRACK BOTH AIMS FROM 2028", fontsize=7.5, color=ACCENT, fontweight="bold")
-    track = ["Overplay: top-20 entries at 250s in the weeks after an early Masters loss (what the 250 cap targets)",
-             "Overplay: minutes on court per top-20 player, a better load measure than match counts",
-             "Matchups: top-20 v top-20 matchups and marquee finals per Masters event"]
-    yy = 0.085
-    for t in track:
-        fig.text(L, yy, "–  " + t, fontsize=8, color=INK)
-        yy -= 0.014
-    fig.text(L, 0.025, "Data: Jeff Sackmann ATP match data (CC BY-NC-SA 4.0). Rankings and seeds at match time; "
-             "retirements and walkovers from score text. 2020 (grey) shortened by COVID. Not ATP data.",
-             fontsize=6, color=SOFT)
+
+def report(pm, fm, out: Path):
+    L = 0.08
+    a, b = pm.index.min(), pm.index.max()
+    grid = charts(pm, fm)
+
+    p1 = plt.figure(figsize=(8.27, 11.69))
+    header(p1, L, "Less overplay, bigger matchups: where the Tour starts from",
+           f"A pre-2028 baseline for OneVision's two aims and the trade-off between them, from {a}-{b} match data")
+    y = 0.885
+    for head, lines in findings(pm, fm).items():
+        y = section(p1, L, y, head, lines)
+    place(p1, grid[:4], L, top=y - 0.06)
+    p1.text(L, 0.025, FOOT, fontsize=6, color=SOFT)
+
+    p2 = plt.figure(figsize=(8.27, 11.69))
+    header(p2, L, "Supporting detail", "Workload, availability and how often the top seeds go deep")
+    place(p2, grid[4:], L, top=0.835)
+    y = 0.33
+    y = section(p2, L, y, "How I would track both aims from 2028", TRACK, size=8, step=0.014, bullet="–  ")
+    y = section(p2, L, y - 0.01, "Method and limits", METHOD, size=8, step=0.014, bullet="–  ")
+    p2.text(L, 0.025, FOOT, fontsize=6, color=SOFT)
+
     with PdfPages(out / "onevision_one_pager.pdf") as pdf:
-        pdf.savefig(fig)
-    fig.savefig(out / "onevision_one_pager.png", dpi=150)
-    # individual charts for the editable Word version
+        pdf.savefig(p1)
+        pdf.savefig(p2)
+    p1.savefig(out / "onevision_one_pager.png", dpi=150)
+    p2.savefig(out / "onevision_page2.png", dpi=150)
+    plt.close(p1); plt.close(p2)
+
     charts_dir = out / "charts"; charts_dir.mkdir(exist_ok=True)
+    for old in charts_dir.glob("chart_*.png"):
+        old.unlink()
     for i, (tag, draw) in enumerate(grid):
-        f, ax = plt.subplots(figsize=(3.6, 2.05))
+        f, ax = plt.subplots(figsize=(3.6, 2.15))
         draw(ax); tag_axes(ax, tag); f.tight_layout(); f.savefig(charts_dir / f"chart_{i+1}.png", dpi=220); plt.close(f)
 
 
@@ -245,7 +355,7 @@ def main():
     pm, fm = player_metrics(df), fan_metrics(df)
     pm.to_csv(a.out / "player_metrics.csv")
     fm.to_csv(a.out / "fan_metrics.csv")
-    one_pager(pm, fm, a.out)
+    report(pm, fm, a.out)
     for k, v in findings(pm, fm).items():
         for ln in v:
             print(f"[{k}] {ln}")
