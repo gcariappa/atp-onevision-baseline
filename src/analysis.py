@@ -369,15 +369,38 @@ def header(fig, L, title, sub):
     fig.add_artist(plt.Line2D([L, 1 - L], [0.903, 0.903], color=INK, linewidth=0.8))
 
 
-def section(fig, L, y, head, lines, width=110, size=8.5, step=0.0145, bullet=""):
-    fig.text(L, y, head.upper(), fontsize=7.5, color=ACCENT, fontweight="bold")
-    y -= 0.004
+def wrap_to_width(fig, text, size, width_in):
+    """Wrap text so each line fits width_in inches at this font size (measured, not guessed)."""
+    r = fig.canvas.get_renderer()
+    probe = fig.text(0, 0, "", fontsize=size)
+    lines, cur = [], ""
+    for word in text.split():
+        trial = (cur + " " + word).strip()
+        probe.set_text(trial)
+        if cur and probe.get_window_extent(r).width / fig.dpi > width_in:
+            lines.append(cur); cur = word
+        else:
+            cur = trial
+    probe.remove()
+    return lines + ([cur] if cur else [])
+
+
+HEAD = 9  # green section headings
+
+
+def section(fig, L, y, head, lines, size=8.5, step=0.0145, bullet=""):
+    fig.text(L, y, head.upper(), fontsize=HEAD, color=ACCENT, fontweight="bold")
+    y -= 0.006
+    indent = 0.022 if bullet else 0.0
+    width_in = (1 - 2 * L - indent) * fig.get_figwidth()
     for ln in lines:
-        for k, part in enumerate(textwrap.wrap(ln, width)):
+        for k, part in enumerate(wrap_to_width(fig, ln, size, width_in)):
             y -= step
-            fig.text(L, y, (bullet if k == 0 else " " * len(bullet) * 2) + part, fontsize=size, color=INK)
+            if bullet and k == 0:
+                fig.text(L, y, "–", fontsize=size, color=INK)
+            fig.text(L + indent, y, part, fontsize=size, color=INK)
         y -= 0.005
-    return y - 0.014
+    return y - 0.016
 
 
 def place(fig, grid, L, top, w=0.39, h=0.165, gap=0.09):
@@ -404,26 +427,26 @@ def report(pm, fm, et, absences_table, out: Path):
 
     p2 = plt.figure(figsize=(8.27, 11.69))
     header(p2, L, "Supporting detail", "Workload, availability and how often the top seeds go deep")
-    place(p2, grid[4:], L, top=0.84, h=0.125, gap=0.08)
-    y = section(p2, L, 0.42, "Real-world context behind the numbers", CONTEXT, size=8, step=0.0135, bullet="–  ")
-    section(p2, L, y - 0.008, "How I would track both aims from 2028", TRACK, size=8, step=0.0135, bullet="–  ")
+    place(p2, grid[4:], L, top=0.84, h=0.145, gap=0.085)
+    y = section(p2, L, 0.37, "Real-world context behind the numbers", CONTEXT, size=8, step=0.0135, bullet="–")
+    section(p2, L, y - 0.008, "How I would track both aims from 2028", TRACK, size=8, step=0.0135, bullet="–")
     p2.text(L, 0.025, FOOT, fontsize=6, color=SOFT)
 
     p3 = plt.figure(figsize=(8.27, 11.69))
     header(p3, L, "Method and limits", "What the numbers can and cannot say")
-    y = section(p3, L, 0.885, "Limits, from first principles", METHOD, size=8.5, step=0.0145, bullet="–  ")
+    y = section(p3, L, 0.885, "Limits", METHOD, size=8.5, step=0.0145, bullet="–")
     ab = absences_table
     p3.text(L, y - 0.004, "PLAYERS RANKED TOP 5 AT ANY POINT IN THE SEASON WHO MISSED 3+ MASTERS EVENTS",
-            fontsize=7.5, color=ACCENT, fontweight="bold")
-    y -= 0.026
-    for col, x in (("Season", 0), ("Player", 0.08), ("Best rank", 0.30), ("Missed", 0.38), ("Events missed", 0.46)):
-        p3.text(L + x, y, col, fontsize=7.5, color=SOFT, fontweight="bold")
+            fontsize=HEAD, color=ACCENT, fontweight="bold")
+    y -= 0.03
+    for col, x in (("Season", 0), ("Player", 0.07), ("Best rank", 0.25), ("Missed", 0.32), ("Events missed", 0.39)):
+        p3.text(L + x, y, col, fontsize=8, color=SOFT, fontweight="bold")
     for _, r in ab[ab["missed"] >= 3].iterrows():
-        y -= 0.0135
-        for val, x in ((r["season"], 0), (r["player"], 0.08), (r["best_rank"], 0.30),
-                       (f"{r['missed']} of {r['events_held']}", 0.38),
-                       ("All of them" if r["missed"] == r["events_held"] else r["missed_events"], 0.46)):
-            p3.text(L + x, y, str(val), fontsize=7.5, color=INK)
+        y -= 0.0158
+        for val, x in ((r["season"], 0), (r["player"], 0.07), (r["best_rank"], 0.25),
+                       (f"{r['missed']} of {r['events_held']}", 0.32),
+                       ("All of them" if r["missed"] == r["events_held"] else r["missed_events"], 0.39)):
+            p3.text(L + x, y, str(val), fontsize=8, color=INK)
     p3.text(L, y - 0.016, "Missed = no main-draw match at that event. Best rank = highest ranking at any match that season.\n"
             "Reasons (injury, travel rules, choice) are not in the data. Full list: outputs/top5_masters_absences.csv.",
             va="top", linespacing=1.6, fontsize=7, color=SOFT)

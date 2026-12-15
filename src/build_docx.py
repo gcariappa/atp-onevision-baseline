@@ -42,7 +42,7 @@ def main():
         f"{a_}-{b_} match data", 10)
     run(para(doc, 8), "Gana Cariappa  |  Independent analysis of public data", 8, color=SOFT)
     for head, lines in findings(pm, fm, et).items():
-        run(para(doc, 2), head.upper(), 8, True, ACCENT)
+        run(para(doc, 2), head.upper(), 9.5, True, ACCENT)
         for ln in lines:
             run(para(doc, 3), ln, 9)
 
@@ -59,10 +59,10 @@ def main():
     run(para(doc, 2), "Supporting detail", 17, True, font="Georgia")
     run(para(doc, 8), "Workload, availability and how often the top seeds go deep", 10)
     chart_table(5)
-    run(para(doc, 2), "REAL-WORLD CONTEXT BEHIND THE NUMBERS", 8, True, ACCENT)
+    run(para(doc, 2), "REAL-WORLD CONTEXT BEHIND THE NUMBERS", 9.5, True, ACCENT)
     for ln in CONTEXT:
         run(para(doc, 1), "–  " + ln, 8.5)
-    run(para(doc, 2), "HOW I WOULD TRACK BOTH AIMS FROM 2028", 8, True, ACCENT)
+    run(para(doc, 2), "HOW I WOULD TRACK BOTH AIMS FROM 2028", 9.5, True, ACCENT)
     for ln in TRACK:
         run(para(doc, 1), "–  " + ln, 8.5)
     run(para(doc, 0), FOOT, 6.5, color=SOFT)
@@ -70,10 +70,10 @@ def main():
 
     run(para(doc, 2), "Method and limits", 17, True, font="Georgia")
     run(para(doc, 8), "What the numbers can and cannot say", 10)
-    run(para(doc, 2), "LIMITS, FROM FIRST PRINCIPLES", 8, True, ACCENT)
+    run(para(doc, 2), "LIMITS", 9.5, True, ACCENT)
     for ln in METHOD:
         run(para(doc, 1), "–  " + ln, 8.5)
-    run(para(doc, 2), "PLAYERS RANKED TOP 5 AT ANY POINT IN THE SEASON WHO MISSED 3+ MASTERS EVENTS", 8, True, ACCENT)
+    run(para(doc, 2), "PLAYERS RANKED TOP 5 AT ANY POINT IN THE SEASON WHO MISSED 3+ MASTERS EVENTS", 9.5, True, ACCENT)
     ab = pd.read_csv(a.out / "top5_masters_absences.csv")
     ab = ab[ab["missed"] >= 3]
     t = doc.add_table(rows=1, cols=5)
