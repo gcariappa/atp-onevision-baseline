@@ -33,9 +33,11 @@ about 42% more.
 
 <p><img src="outputs/charts/chart_2.png" width="49%" alt="Masters places for players ranked 51-100"></p>
 
-### 4. The question for 2028
-Top players' load grew because they enter more events, which the bonus rules reward. Can OneVision cut that load
-while keeping the extra places that players ranked 51-100 gained?
+### 4. What can be tested now, and what has to wait for 2028
+Top players' load grew because they enter more events, which the bonus rules reward. Replaying past seasons under
+the 2028 ranking rules would show which entries the new rules would stop rewarding, for example 250s played after an
+early Masters loss. How players actually respond, and whether the extra places for players ranked 51-100 hold, can
+only be seen from 2028.
 
 ## Real-world context behind the numbers
 - **2022 was unusual.** Djokovic missed four Masters events (unable to enter the US unvaccinated) and Shanghai

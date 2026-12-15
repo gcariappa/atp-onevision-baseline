@@ -15,7 +15,7 @@
 
 **The trade-off: who gains from the expansion**
 - Players ranked 51-100 took about 25 main-draw places per Masters event in 2023-24, vs 18 in 2015-22 (about 42% more). The bigger draws mostly added matches below the top 20, not for it.
-- The question for OneVision: top-20 players' load grew because they enter more events, which a bonus tied to participation rewards. Can the 2028 changes cut that load while keeping the extra Masters places that players ranked 51-100 gained?
+- What can be tested now: replaying past seasons under the 2028 ranking rules would show which entries the new rules would stop rewarding. How players respond, and whether the extra places for players ranked 51-100 hold, can only be seen from 2028.
 
 ## How the Masters expanded
 Indian Wells and Miami already ran 96-player draws over about 12 days. From 2023, Madrid, Rome and Shanghai
