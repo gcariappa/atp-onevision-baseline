@@ -180,9 +180,10 @@ def stacked(ax, pm, title, sub):
         for x, b in zip(pm.index, bars):
             if x == 2020:
                 b.set_alpha(0.4)
-        if name == "Masters 1000":
-            for x, v in zip(pm.index, vals):
-                ax.text(x, v / 2, f"{v:.0f}", ha="center", va="center", fontsize=6, color="white", zorder=3)
+        for x, v, b0 in zip(pm.index, vals, bottom):
+            if v >= 3:  # label every segment big enough to hold a number
+                ax.text(x, b0 + v / 2, f"{v:.0f}", ha="center", va="center", fontsize=6,
+                        color=INK if c == LIGHT else "white", zorder=3)
         bottom = bottom + vals
     for x, v in zip(pm.index, bottom):
         ax.text(x, v, f"{v:.0f}", ha="center", va="bottom", fontsize=6.5, color=INK)
@@ -264,7 +265,7 @@ def charts(pm, fm):
         mark_expansion(ax, label=False)
 
     return [
-        ("Overplay", lambda ax: stacked(ax, pm, "Tour-level matches per top-20 player", "Per season, while ranked top 20")),
+        ("Overplay", lambda ax: stacked(ax, pm, "Tour-level matches per top-20 player", "Per season, while ranked top 20; total on top")),
         ("Trade-off", access),
         ("Matchups", top20),
         ("Matchups", lambda ax: bar(ax, fm["marquee_final_pct"], "Marquee Masters finals",
