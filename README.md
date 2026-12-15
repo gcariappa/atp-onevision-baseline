@@ -75,6 +75,6 @@ Sources and the full list of top players' absences are in [the detail page](docs
 ---
 Data: Jeff Sackmann's ATP match data (CC BY-NC-SA 4.0), via the
 [tennis-atp-data](https://github.com/farhadGithub/tennis-atp-data) mirror. Independent, non-commercial analysis;
-not ATP data.
+not ATP data. The outputs here are shared under the same CC BY-NC-SA 4.0 licence.
 
 Author: Gana Cariappa.
