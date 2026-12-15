@@ -116,7 +116,8 @@ def entries_top20(m: pd.DataFrame) -> pd.DataFrame:
 
 
 def absences(df: pd.DataFrame, top: int = 5) -> pd.DataFrame:
-    """Masters events missed by players ranked top 5 at any point in the season (context for the averages)."""
+    """Masters events missed by players ranked top 5 at any point in the season (context for the averages).
+    'Missed' = no main-draw match at that event (qualifying and pre-event withdrawals look the same)."""
     m = df[df["tourney_level"] == "M"]
     a = pd.concat([df[["season", "winner_name", "winner_rank"]].set_axis(["season", "player", "rank"], axis=1),
                    df[["season", "loser_name", "loser_rank"]].set_axis(["season", "player", "rank"], axis=1)])
@@ -128,9 +129,10 @@ def absences(df: pd.DataFrame, top: int = 5) -> pd.DataFrame:
         for player in best.loc[season][best.loc[season] <= top].index:
             got = set(played[(played["season"] == season) & (played["player"] == player)]["event"])
             missed = sorted(e.replace(" Masters", "") for e in set(events) - got)
-            rows.append({"season": season, "player": player, "events_held": len(events),
+            rows.append({"season": season, "player": player, "best_rank": int(best.loc[(season, player)]),
+                         "events_held": len(events),
                          "missed": len(missed), "missed_events": ", ".join(missed)})
-    return pd.DataFrame(rows).sort_values(["season", "missed"], ascending=[True, False])
+    return pd.DataFrame(rows).sort_values(["season", "missed", "best_rank"], ascending=[True, False, True])
 
 
 def expansion_test(df: pd.DataFrame) -> pd.DataFrame:
@@ -411,18 +413,20 @@ def report(pm, fm, et, absences_table, out: Path):
     header(p3, L, "Method and limits", "What the numbers can and cannot say")
     y = section(p3, L, 0.885, "Limits, from first principles", METHOD, size=8.5, step=0.0145, bullet="–  ")
     ab = absences_table
-    p3.text(L, y - 0.004, "TOP-5 PLAYERS WHO MISSED THREE OR MORE MASTERS EVENTS", fontsize=7.5, color=ACCENT,
-            fontweight="bold")
+    p3.text(L, y - 0.004, "PLAYERS RANKED TOP 5 AT ANY POINT IN THE SEASON WHO MISSED 3+ MASTERS EVENTS",
+            fontsize=7.5, color=ACCENT, fontweight="bold")
     y -= 0.026
-    for col, x in (("Season", 0), ("Player", 0.08), ("Missed", 0.33), ("Events missed", 0.42)):
+    for col, x in (("Season", 0), ("Player", 0.08), ("Best rank", 0.30), ("Missed", 0.38), ("Events missed", 0.46)):
         p3.text(L + x, y, col, fontsize=7.5, color=SOFT, fontweight="bold")
     for _, r in ab[ab["missed"] >= 3].iterrows():
         y -= 0.0135
-        for val, x in ((r["season"], 0), (r["player"], 0.08), (f"{r['missed']} of {r['events_held']}", 0.33),
-                       ("All of them" if r["missed"] == r["events_held"] else r["missed_events"], 0.42)):
+        for val, x in ((r["season"], 0), (r["player"], 0.08), (r["best_rank"], 0.30),
+                       (f"{r['missed']} of {r['events_held']}", 0.38),
+                       ("All of them" if r["missed"] == r["events_held"] else r["missed_events"], 0.46)):
             p3.text(L + x, y, str(val), fontsize=7.5, color=INK)
-    p3.text(L, y - 0.022, "Full list for every top-5 player: outputs/top5_masters_absences.csv. Reasons (injury, "
-            "travel rules, choice) are not in the data.", fontsize=7, color=SOFT)
+    p3.text(L, y - 0.016, "Missed = no main-draw match at that event. Best rank = highest ranking at any match that season.\n"
+            "Reasons (injury, travel rules, choice) are not in the data. Full list: outputs/top5_masters_absences.csv.",
+            va="top", linespacing=1.6, fontsize=7, color=SOFT)
     p3.text(L, 0.025, FOOT, fontsize=6, color=SOFT)
 
     with PdfPages(out / "onevision_one_pager.pdf") as pdf:

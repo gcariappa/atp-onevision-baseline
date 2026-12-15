@@ -73,25 +73,25 @@ def main():
     run(para(doc, 2), "LIMITS, FROM FIRST PRINCIPLES", 8, True, ACCENT)
     for ln in METHOD:
         run(para(doc, 1), "–  " + ln, 8.5)
-    run(para(doc, 2), "TOP-5 PLAYERS WHO MISSED THREE OR MORE MASTERS EVENTS", 8, True, ACCENT)
+    run(para(doc, 2), "PLAYERS RANKED TOP 5 AT ANY POINT IN THE SEASON WHO MISSED 3+ MASTERS EVENTS", 8, True, ACCENT)
     ab = pd.read_csv(a.out / "top5_masters_absences.csv")
     ab = ab[ab["missed"] >= 3]
-    t = doc.add_table(rows=1, cols=4)
-    for c, h in zip(t.rows[0].cells, ["Season", "Player", "Missed", "Events missed"]):
+    t = doc.add_table(rows=1, cols=5)
+    for c, h in zip(t.rows[0].cells, ["Season", "Player", "Best rank", "Missed", "Events missed"]):
         run(c.paragraphs[0], h, 8, True, SOFT)
     for _, r in ab.iterrows():
         cells = t.add_row().cells
-        vals = [r["season"], r["player"], f"{r['missed']} of {r['events_held']}",
+        vals = [r["season"], r["player"], r["best_rank"], f"{r['missed']} of {r['events_held']}",
                 "All of them" if r["missed"] == r["events_held"] else r["missed_events"]]
         for c, v in zip(cells, vals):
-            run(c.paragraphs[0], str(v), 8)
+            run(c.paragraphs[0], str(v), 7.5)
     t.autofit = False
     for row in t.rows:
-        for c, w in zip(row.cells, (1.4, 3.8, 1.6, 11.0)):
+        for c, w in zip(row.cells, (1.3, 3.6, 1.5, 1.5, 10.0)):
             c.width = Cm(w)
             pf = c.paragraphs[0].paragraph_format
             pf.space_after = Pt(0); pf.space_before = Pt(0)
-    run(para(doc, 0), "Reasons (injury, travel rules, choice) are not in the data.", 7, color=SOFT)
+    run(para(doc, 0), "Missed = no main-draw match at that event. Best rank = highest ranking at any match that season. Reasons (injury, travel rules, choice) are not in the data.", 7, color=SOFT)
     run(para(doc, 0), FOOT, 6.5, color=SOFT)
     doc.save(a.out / "onevision_one_pager.docx")
 

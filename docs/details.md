@@ -17,6 +17,14 @@
 - Players ranked 51-100 took about 25 main-draw places per Masters event in 2023-24, vs 18 in 2015-22 (about 42% more). The bigger draws mostly added matches below the top 20, not for it.
 - The question for OneVision: top-20 players' load grew because they enter more events, which a bonus tied to participation rewards. Can the 2028 changes cut that load while keeping the extra Masters places that players ranked 51-100 gained?
 
+## How the Masters expanded
+Indian Wells and Miami already ran 96-player draws over about 12 days. From 2023, Madrid, Rome and Shanghai
+moved to the same format ([announced June 2022](https://tennisnow.com/Blogs/NET-POSTS/June-2022-(1)/ATP-Expanding-Madrid,-Rome-and-Shanghai-Masters-St.aspx)),
+and Canada and Cincinnati followed in 2025 ([Reuters via The Star](https://www.thestar.com.my/sport/tennis/2024/03/22/tennis-canadian-and-cincinnati-masters-to-be-expanded-to-12-day-events-from-2025)).
+Monte Carlo and Paris kept smaller draws. The ATP agreed it with players as a package: longer events in return
+for profit sharing with the tournaments and higher prize money. This data runs to 2024, so it covers the first
+wave only.
+
 ## Expansion or a generation that wins more?
 A first-principles check on the workload rise. If a new generation were simply winning more, top-20 players would play more matches per event everywhere. If the bigger draws were the cause, matches per event would rise only at the expanded events. Comparing the three events that moved to 96-player draws in 2023 (Madrid, Rome, Shanghai) with events whose draws did not change (Monte Carlo, Canada, Cincinnati, Paris), before and after 2023, shows neither: matches per event barely moved in either group. The extra load came from top-20 players entering more Masters events.
 

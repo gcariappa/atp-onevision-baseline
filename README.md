@@ -4,7 +4,7 @@ OneVision, the ATP's reform plan for 2028, aims to cut overplay and to give fans
 facing each other at the biggest events. Before 2028 changes anything, I measured where the Tour stands on both,
 using public match data from 2015 to 2024.
 
-**[Read the 3-page report (PDF)](outputs/onevision_one_pager.pdf)** · [Editable Word version](outputs/onevision_one_pager.docx) · [Full findings and method](docs/details.md)
+**[Read the 3-page report (PDF)](outputs/onevision_one_pager.pdf)** · [Full findings and method](docs/details.md)
 
 ## Four takeaways
 
