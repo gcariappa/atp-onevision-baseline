@@ -29,8 +29,8 @@ because the Big Four era ended.
 </p>
 
 ### 3. The 2023 Masters expansion mainly helped players ranked below the top 20
-Players ranked 51-100 took about 25 main-draw places per Masters event in 2023-24, against 18 before, which is
-about 42% more.
+Players ranked 51-100 took 26 main-draw places per Masters event in 2023 and 24 in 2024, an average of 25,
+against 18 a year in 2015-19. That is about 42% more.
 
 <p><img src="outputs/charts/chart_2.png" width="49%" alt="Masters places for players ranked 51-100"></p>
 

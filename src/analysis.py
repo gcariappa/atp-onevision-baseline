@@ -322,8 +322,8 @@ def findings(pm, fm, et):
             f"{pre(mq):.0f}% in 2015-19. Part of that is the end of the Big Four era (see page 2).",
         ],
         "The trade-off: who gains from the expansion": [
-            f"Players ranked 51-100 took about {post(acc):.0f} main-draw places per Masters event in 2023-24, vs "
-            f"{pre(acc):.0f} in 2015-19 (about {100 * (post(acc) / pre(acc) - 1):.0f}% more). The bigger draws "
+            f"Players ranked 51-100 took {acc.loc[2023]:.0f} main-draw places per Masters event in 2023 and "
+            f"{acc.loc[2024]:.0f} in 2024 ({post(acc):.0f} on average), vs {pre(acc):.0f} a year in 2015-19 (about {100 * (post(acc) / pre(acc) - 1):.0f}% more). The bigger draws "
             f"mostly added matches below the top 20, not for it.",
             "Tested now: replaying 2023-24 with a cap of 2-4 counting 250 results, 18-51% of top-20 players play more "
             "250s than the cap, but the excess is only 0.5-2 matches a player a season, out of about 43. The cap alone "

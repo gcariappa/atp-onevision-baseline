@@ -16,7 +16,7 @@ Every before/after comparison uses 2015-19 (before COVID, all nine Masters held)
 - 33% of Masters finals in 2023-24 were top-10 v top-10, vs 60% in 2015-19 (partly an era effect, see below).
 
 **The trade-off: who gains from the expansion**
-- Players ranked 51-100 took about 25 main-draw places per Masters event in 2023-24, vs 18 in 2015-19 (about 42% more). The bigger draws mostly added matches below the top 20, not for it.
+- Players ranked 51-100 took 26 main-draw places per Masters event in 2023 and 24 in 2024 (25 on average), vs 18 a year in 2015-19 (about 42% more). The bigger draws mostly added matches below the top 20, not for it.
 - Tested now: with a cap of 2-4 counting 250 results, 18-51% of top-20 players in 2023-24 play more 250s than the cap, but the excess is only 0.5-2 matches a player a season, out of about 43. The cap alone will not cut much load; Masters participation is the bigger lever. See `outputs/cap_test_250.csv`.
 
 ## How the Masters expanded
