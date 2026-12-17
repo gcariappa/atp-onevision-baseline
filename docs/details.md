@@ -56,6 +56,19 @@ Averages hide who was missing and why. `outputs/top5_masters_absences.csv` lists
 - Monte Carlo is not mandatory under the rules (it counts toward the 500 requirement) but is included here as a Masters event.
 - This is a baseline, not a causal test of the 2028 reforms. They can only be judged once that season's data exists.
 
+## Days on site (follow-up)
+Prompted by a practitioner's point that two-week Masters events mean "days off but not really days off".
+The data has no match dates, so `src/days_on_site.py` estimates the day of each round from a typical
+schedule: 96-player events run 12 days (first round days 1-2, then days 3-4, 5-6, 7, quarter-finals 8-9,
+semi-finals 10-11, final 12); 48/56-player events run 8 days (days 1-2, 3-4, 5, 6, 7, 8). A player's days on
+site = the estimated day of their last match. Same player base and windows as the main analysis.
+- Top-20 players: about 27 Masters days on site a season in 2015-19, 32 in 2023-24 (+20%); Masters matches 13.7 to 15.2 (+11%).
+- Days on site per Masters match: 1.97 to 2.13.
+- Scheduled days of the Masters events entered: 45 to 57 a season.
+- Limits: arrival and practice days before an event are not counted (lower bound); real schedules vary by
+  event and weather; a player who loses still often stays for doubles or leaves a day later.
+  See `outputs/days_on_site.csv`.
+
 ## What I would add next
 - Top-20 players' entries at 250 events in the weeks after an early Masters loss (the behaviour the ranking change targets).
 - Prize money for players ranked 51-100, the financial side of the access trade-off.
@@ -68,11 +81,13 @@ Averages hide who was missing and why. `outputs/top5_masters_absences.csv` lists
 - `outputs/expansion_test.csv`: the expansion-or-generation check
 - `outputs/cap_test_250.csv`: replay of a 2, 3 or 4 cap on counting 250 results
 - `outputs/top5_masters_absences.csv`: Masters events missed by each top-5 player, by season
+- `outputs/days_on_site.csv`: estimated Masters days on site per top-20 player (follow-up)
 
 ## Reproduce it
 ```bash
 git clone https://github.com/farhadGithub/tennis-atp-data.git
 pip install -r requirements.txt
 python src/analysis.py --data tennis-atp-data/data/raw
+python src/days_on_site.py --data tennis-atp-data/data/raw
 ```
 

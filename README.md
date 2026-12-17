@@ -58,6 +58,16 @@ The bigger lever is Masters participation, which the bonus rules reward. Full ta
 **What has to wait for 2028.** Whether players actually enter fewer events, and whether players ranked 51-100 keep
 their extra Masters places.
 
+## Follow-up: days on site, not just matches
+Match counts miss time at a tournament. Since 2023, 7 of the 9 Masters events run about 12 days instead of
+about 8. Estimating each player's days on site from the round they reached, top-20 players spent about
+**32 days a season at Masters events in 2023-24, against 27 in 2015-19 (+20%)**, for 1.5 more matches (+11%).
+Each Masters match now comes with about 2.1 days on site, against 2.0. The 12-day events entered rose from 45
+to 57 scheduled days a season. These are lower bounds: days before an event starts are not counted.
+[How the estimate works](docs/details.md#days-on-site-follow-up).
+
+<p><img src="outputs/charts/chart_9.png" width="60%" alt="Masters days on site v matches per top-20 player"></p>
+
 ## Real-world context behind the numbers
 - **2022 was unusual.** Djokovic missed four Masters events (unable to enter the US unvaccinated) and Shanghai
   was not held, which makes the 2022-23 jump look bigger.
