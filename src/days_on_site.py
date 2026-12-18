@@ -71,6 +71,7 @@ def chart(t: pd.DataFrame, out: Path):
            label="Days on site without a match")
     for x, mt, off in zip(t.index, t["matches"], t["days_without_match"]):
         ax.text(x, mt + off / 2, f"{off:.0f}", ha="center", va="center", fontsize=6.5, color="white")
+        ax.text(x, mt / 2, f"{mt:.0f}", ha="center", va="center", fontsize=6.5, color="black")
     ax.set_ylim(0, t["days"].max() * 1.3)
     a.style(ax, "Masters days on site without a match, per top-20 player",
             "Per season; estimated from the round reached")
