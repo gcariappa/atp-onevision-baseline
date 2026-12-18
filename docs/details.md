@@ -82,7 +82,7 @@ player base and windows as the main analysis (2015-19 v 2023-24).
 - `outputs/expansion_test.csv`: the expansion-or-generation check
 - `outputs/cap_test_250.csv`: replay of a 2, 3 or 4 cap on counting 250 results
 - `outputs/top5_masters_absences.csv`: Masters events missed by each top-5 player, by season
-- `outputs/days_on_site.csv`: estimated Masters days on site per top-20 player (follow-up)
+- `outputs/days_on_site.csv` and `outputs/charts/chart_days_on_site.png`: estimated Masters days on site, and days without a match, per top-20 player (follow-up)
 
 ## Reproduce it
 ```bash
