@@ -58,17 +58,14 @@ The bigger lever is Masters participation, which the bonus rules reward. Full ta
 **What has to wait for 2028.** Whether players actually enter fewer events, and whether players ranked 51-100 keep
 their extra Masters places.
 
-## Follow-up: days on site, not just matches
-Match counts miss time at a tournament. Before 2023, 2 of the 9 Masters events ran about 12 days; Madrid, Rome
-and Shanghai joined them in 2023, and Canada and Cincinnati in 2025, so 7 of 9 now do. Estimating each player's days on site from the round they reached, top-20 players spent about
-**32 days a season at Masters events in 2023-24, against 27 in 2015-19 (+20%)**, for 1.5 more matches (+11%).
-Each Masters match now comes with about 2.1 days on site, against 2.0. The 12-day events entered rose from 45
-to 57 scheduled days a season. These are lower bounds: days before an event starts are not counted.
-[How the estimate works](docs/details.md#days-on-site-follow-up).
-A check on 2025-26 from public draws (top-16 seeds, so a slightly different measure) shows days per Masters
-event still rising: 5.4 (2015-19), 5.9 (2023-24), 6.2 (2025-26).
+## Follow-up: days off that aren't really days off
+Match counts miss the time players spend at a tournament between matches. Before 2023, 2 of the 9 Masters events
+ran about 12 days; 5 did in 2023-24, and 7 from 2025. Estimating each player's days on site from the round they
+reached, **top-20 players spent about 17 days a season at Masters events without a match in 2023-24, against 13
+in 2015-19 (+29%)**, while their Masters matches rose 11%. These are lower bounds: days before an event starts are
+not counted. [How the estimate works](docs/details.md#days-on-site-follow-up).
 
-<p><img src="outputs/charts/chart_9.png" width="60%" alt="Masters days on site v matches per top-20 player"></p>
+<p><img src="outputs/charts/chart_9.png" width="60%" alt="Masters days on site without a match per top-20 player"></p>
 
 ## Real-world context behind the numbers
 - **2022 was unusual.** Djokovic missed four Masters events (unable to enter the US unvaccinated) and Shanghai

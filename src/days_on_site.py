@@ -59,18 +59,21 @@ def days_table(df: pd.DataFrame) -> pd.DataFrame:
     players = base.groupby("season").size()
     out = per.groupby("season").sum().div(players, axis=0)
     out["days_per_match"] = per.groupby("season")["days"].sum() / per.groupby("season")["matches"].sum()
+    # Tom's "days off but not really days off": days at the event without a match
+    out["days_without_match"] = out["days"] - out["matches"]
     return out.round(2)
 
 
 def chart(t: pd.DataFrame, out: Path):
     fig, ax = plt.subplots(figsize=(5.2, 3.0), dpi=200)
-    ax.bar(t.index - 0.18, t["days"], width=0.36, color=a.ACCENT, label="Days on site (estimate)")
-    ax.bar(t.index + 0.18, t["matches"], width=0.36, color=a.LIGHT, label="Matches played")
-    for x, d, mt in zip(t.index, t["days"], t["matches"]):
-        ax.text(x - 0.18, d, f"{d:.0f}", ha="center", va="bottom", fontsize=6, color=a.INK)
-        ax.text(x + 0.18, mt, f"{mt:.0f}", ha="center", va="bottom", fontsize=6, color=a.INK)
-    ax.set_ylim(0, t["days"].max() * 1.25)
-    a.style(ax, "Masters days on site v matches, per top-20 player", "Per season; days estimated from round reached")
+    ax.bar(t.index, t["matches"], width=0.7, color=a.LIGHT, label="Match days")
+    ax.bar(t.index, t["days_without_match"], bottom=t["matches"], width=0.7, color=a.ACCENT,
+           label="Days on site without a match")
+    for x, mt, off in zip(t.index, t["matches"], t["days_without_match"]):
+        ax.text(x, mt + off / 2, f"{off:.0f}", ha="center", va="center", fontsize=6.5, color="white")
+    ax.set_ylim(0, t["days"].max() * 1.3)
+    a.style(ax, "Masters days on site without a match, per top-20 player",
+            "Per season; estimated from the round reached")
     a.mark_expansion(ax)
     ax.legend(frameon=False, fontsize=6.5, loc="upper left", bbox_to_anchor=(0, 0.98))
     fig.tight_layout()
