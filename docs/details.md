@@ -68,6 +68,13 @@ site = the estimated day of their last match. Same player base and windows as th
 - Limits: arrival and practice days before an event are not counted (lower bound); real schedules vary by
   event and weather; a player who loses still often stays for doubles or leaves a day later.
   See `outputs/days_on_site.csv`.
+- **2025-26 check (outside the dataset).** The source data ends in 2024, so I took each 2025 and 2026 Masters
+  event's top-16 seeds and the round they reached from Wikipedia's draw pages, and computed the same measure for
+  top-16 seeds in 2015-24 from the dataset. Days on site per seeded entry: 5.4 (2015-19), 5.9 (2023-24),
+  6.2 (2025-26); per season across the nine events, about 47, 52 and 54 days per seed place. 2025 was the
+  highest (6.5 a seed per event); 2026 dipped to 5.9 as more seeds lost early. Canada and Cincinnati moved to
+  96-player, 12-day events in 2025. Seeds stand in for rankings here, so these figures are not directly
+  comparable with the top-20 numbers above.
 
 ## What I would add next
 - Top-20 players' entries at 250 events in the weeks after an early Masters loss (the behaviour the ranking change targets).
