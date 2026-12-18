@@ -65,7 +65,7 @@ reached, **top-20 players spent about 17 days a season at Masters events without
 in 2015-19 (+29%)**, while their Masters matches rose 11%. These are lower bounds: days before an event starts are
 not counted. [How the estimate works](docs/details.md#days-on-site-follow-up).
 
-<p><img src="outputs/charts/chart_9.png" width="60%" alt="Masters days on site without a match per top-20 player"></p>
+<p><img src="outputs/charts/chart_days_on_site.png" width="60%" alt="Masters days on site without a match per top-20 player"></p>
 
 ## Real-world context behind the numbers
 - **2022 was unusual.** Djokovic missed four Masters events (unable to enter the US unvaccinated) and Shanghai

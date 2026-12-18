@@ -66,9 +66,12 @@ def days_table(df: pd.DataFrame) -> pd.DataFrame:
 
 def chart(t: pd.DataFrame, out: Path):
     fig, ax = plt.subplots(figsize=(5.2, 3.0), dpi=200)
-    ax.bar(t.index, t["matches"], width=0.7, color=a.LIGHT, label="Match days")
-    ax.bar(t.index, t["days_without_match"], bottom=t["matches"], width=0.7, color=a.ACCENT,
-           label="Days on site without a match")
+    covid = [y == 2020 for y in t.index]
+    ax.bar(t.index, t["matches"], width=0.7, color=["#d3d8df" if c else a.LIGHT for c in covid],
+           label="Match days")
+    ax.bar(t.index, t["days_without_match"], bottom=t["matches"], width=0.7,
+           color=[a.COVID if c else a.ACCENT for c in covid], label="Days on site without a match")
+    ax.text(2020, -2.2, "2020: COVID", ha="center", va="top", fontsize=5.5, color=a.SOFT)
     for x, mt, off in zip(t.index, t["matches"], t["days_without_match"]):
         ax.text(x, mt + off / 2, f"{off:.0f}", ha="center", va="center", fontsize=6.5, color="white")
         ax.text(x, mt / 2, f"{mt:.0f}", ha="center", va="center", fontsize=6.5, color="black")
@@ -89,7 +92,7 @@ def main():
     t = days_table(df)
     root = Path(__file__).resolve().parent.parent
     t.to_csv(root / "outputs" / "days_on_site.csv")
-    chart(t, root / "outputs" / "charts" / "chart_9.png")
+    chart(t, root / "outputs" / "charts" / "chart_days_on_site.png")
     pre, post = t.loc[PRE[0]:PRE[1]].mean(), t.loc[POST[0]:POST[1]].mean()
     print(t.to_string())
     print("2015-19:", pre.round(2).to_dict())
