@@ -68,16 +68,20 @@ not counted. [How the estimate works](docs/details.md#days-on-site-follow-up).
 <p><img src="outputs/charts/chart_days_on_site.png" width="60%" alt="Masters days on site without a match per top-20 player"></p>
 
 ## Real-world context behind the numbers
-- **2022 was unusual.** Djokovic missed four Masters events (unable to enter the US unvaccinated) and Shanghai
-  was not held, which makes the 2022-23 jump look bigger.
-- **Injuries shape the averages.** Nadal played no Masters events in 2023 (hip); Djokovic missed five in 2024
-  (knee surgery).
-- **The rules push top players to enter.** Under the 2026 rulebook, top-30 players must play every Masters event
-  they are accepted into, plus four ATP 500s. Each Masters event missed cuts their share of a $21.5m bonus pool
-  by 25%.
-- **Marquee finals are partly an era effect.** 2015 was the Big Four's peak (Djokovic reached 8 of 9 Masters finals). Later, rising players were still climbing the rankings: Alcaraz won Miami 2022 ranked 16, Rune won Paris 2022 ranked 18. Finalists ranked outside the top 10 rose from 23% (2015-19) to 33% (2023-24), so ranking at the time understates star power.
-- **One baseline, no cherry-picking.** 2015-19 had all nine Masters events, so Shanghai's 2020-22 absence does not
-  drive any comparison. 2020-22 is shown in the charts but never used as a baseline.
+Numbers like these never sit in a vacuum, so here is what I kept in mind while reading them.
+
+- I compare 2015-19 with 2023-24 throughout. All nine Masters events were held in 2015-19, so Shanghai's absence
+  from 2020-22 doesn't affect the comparison. I show 2020-22 in the charts but don't use it as a baseline.
+- Individual seasons can swing a lot. In 2022, Djokovic missed four Masters events because he couldn't enter the
+  US unvaccinated, and Shanghai wasn't held. Nadal played no Masters events in 2023 because of his hip, and
+  Djokovic missed five in 2024 after knee surgery.
+- The rules already encourage top players to enter. Under the 2026 rulebook, top-30 players have to play every
+  Masters event they're accepted into, plus four ATP 500s, and each Masters event they miss cuts their share of
+  a $21.5m bonus pool by 25%.
+- Part of the drop in marquee finals is likely the end of the Big Four era. Djokovic reached 8 of the 9 Masters
+  finals in 2015. More recently, some finalists were still climbing the rankings, such as Alcaraz, who won Miami
+  in 2022 ranked 16. Finalists ranked outside the top 10 rose from 23% to 33%, so ranking at the time may
+  understate how big some of these finals were.
 
 Sources and the full list of top players' absences are in [the detail page](docs/details.md#real-world-context-full-with-sources).
 
