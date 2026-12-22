@@ -9,7 +9,7 @@ an unusually high or low year.
 
 **Less overplay? Player workload**
 - Top-20 players' tour-level matches went from about 40 a season to 43. They entered more Masters events (5.5 to 6.6 a season) and played about the same number of matches at each (2.7 to 2.8).
-- At the three events that moved to bigger draws in 2023, top-20 players' matches per event rose by 0.12, against 0.03 at events that didn't change, a difference of about 0.1 of a match. See `outputs/expansion_test.csv`.
+- The bigger draws didn't add matches for top-20 players. In a 96-player draw the top 32 seeds get a first-round bye, so the extra round is played by lower-ranked players. At Madrid, Rome and Shanghai, top-20 players played about 2.7 matches per event before 2023 and 2.8 after, much as at the events that didn't change (2.6 both times). With two seasons since the change, that small gap is within normal year-to-year variation. See `outputs/expansion_test.csv`.
 - Top-20 players' 250/500 matches were about 16 a season in both periods (team cups excluded). Individual years ranged from 12 to 18.
 - Retirements and walkovers ended about 3% of Masters matches in both periods (3.4% and 3.3%).
 
@@ -34,8 +34,10 @@ Two explanations for the workload rise would leave different traces. If a new ge
 more, top-20 players would play more matches per event everywhere. If the bigger draws were the cause, matches
 per event would rise only at the expanded events. I compared the three events that moved to 96-player draws in
 2023 (Madrid, Rome, Shanghai) with events whose draws did not change (Monte Carlo, Canada, Cincinnati, Paris),
-before and after 2023. Matches per event barely moved in either group, which points instead to top-20 players
-entering more Masters events. With only two seasons after the change, this is a short window.
+before and after 2023. Matches per event barely moved in either group, which fits how the draws work: top seeds
+get a first-round bye in a 96-player draw, so the extra round doesn't add a match for them. The rise points
+instead to top-20 players entering more Masters events. With only two seasons after the change, this is a short
+window.
 
 ## Real-world context (full, with sources)
 Averages hide who was missing and why. `outputs/top5_masters_absences.csv` lists the Masters events each top-5

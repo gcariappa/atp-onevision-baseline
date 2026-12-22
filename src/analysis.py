@@ -180,13 +180,13 @@ def cap_test(df: pd.DataFrame, caps=(2, 3, 4)) -> pd.DataFrame:
 def expansion_test(df: pd.DataFrame) -> pd.DataFrame:
     """Expansion or a generation that wins more? Compare top-20 matches per event at the events that
     expanded in 2023 with events whose draw did not change, before and after (difference-in-differences)."""
-    m = df[(df["tourney_level"] == "M") & (df["season"] != 2020)]
+    m = df[(df["tourney_level"] == "M") & (df["season"].between(*PRE) | df["season"].between(*POST))]
     t = entries_top20(m)
     t = t[~t["event"].isin(ALWAYS96)]
     t["group"] = t["event"].isin(EXPANDED).map({True: "expanded", False: "unchanged"})
-    t["period"] = (t["season"] >= 2023).map({True: "2023-24", False: "2015-22"})
-    out = t.pivot_table(index="group", columns="period", values="n", aggfunc="mean")
-    out["change"] = out["2023-24"] - out["2015-22"]
+    t["period"] = (t["season"] >= 2023).map({True: "after", False: "before"})  # 2015-19 v 2023-24
+    out = t.pivot_table(index="group", columns="period", values="n", aggfunc="mean")[["before", "after"]]
+    out["change"] = out["after"] - out["before"]
     return out.round(2)
 
 
@@ -309,9 +309,9 @@ def findings(pm, fm, et):
             f"Comparing {w}: top-20 players' tour-level matches went from about {pre(tot):.0f} to {post(tot):.0f} "
             f"a season. They entered more Masters events ({pre(ent):.1f} to {post(ent):.1f} a season) and played "
             f"about the same number of matches at each ({pre(per):.1f} to {post(per):.1f}).",
-            f"At the three events that moved to bigger draws in 2023, top-20 players' matches per event rose by "
-            f"{et.loc['expanded', 'change']:.2f}, against {et.loc['unchanged', 'change']:.2f} at events that didn't "
-            f"change, a difference of about {did:.1f} of a match.",
+            f"The bigger draws didn't add matches for them: top seeds get a first-round bye in a 96-player draw. "
+            f"At Madrid, Rome and Shanghai, top-20 players played about {et.loc['expanded', 'before']:.1f} matches "
+            f"per event before 2023 and {et.loc['expanded', 'after']:.1f} after, much as at unchanged events.",
             f"Their 250/500 matches were about {pre(lo):.0f} a season in both periods, and retirements and walkovers "
             f"ended about {pre(rw):.0f}% of Masters matches in both.",
         ],

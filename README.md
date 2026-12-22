@@ -13,8 +13,9 @@ the Masters expansion.
 ### 1. Top players' extra matches come from entering more events, not from bigger draws
 Top-20 players played about 43 tour-level matches a season in 2023-24, against 40 in 2015-19. They entered more
 Masters events (6.6 a season, against 5.5), but played about the same number of matches at each one (2.8, against
-2.7). At the three events that moved to bigger draws in 2023, top-20 players played only about 0.1 of a match more
-per event than at the events that didn't change.
+2.7). The bigger draws didn't add matches for them: in a 96-player draw, the top 32 seeds get a bye through the
+first round, so the extra round is played by lower-ranked players. At Madrid, Rome and Shanghai, top-20 players
+played about 2.7 matches per event before 2023 and 2.8 after, much as at the events that didn't change.
 
 <p>
 <img src="outputs/charts/chart_1.png" width="49%" alt="Tour-level matches per top-20 player">
