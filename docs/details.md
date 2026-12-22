@@ -3,21 +3,23 @@
 [Back to the summary](../README.md)
 
 ## All findings (2015-2024)
-Every before/after comparison uses 2015-19 (before COVID, all nine Masters held) against 2023-24 (after the expansion). 2020-22 is shown in the charts but not used as a baseline, so no headline depends on a chosen best or worst year.
+Every before/after comparison uses 2015-19 (before COVID, with all nine Masters events held) against 2023-24
+(after the expansion). I show 2020-22 in the charts but don't use it as a baseline, so no comparison depends on
+an unusually high or low year.
 
 **Less overplay? Player workload**
-- Top-20 players' tour-level matches rose from 40 a season to 43. The rise came from entering more Masters events (5.5 to 6.6 a season), not from deeper runs (2.7 to 2.8 matches per event).
-- Bigger draws added little load at the top: at the three events that expanded in 2023, top-20 players' matches per event rose by 0.12, vs 0.03 at unchanged events (a difference of about 0.1 a match). See `outputs/expansion_test.csv`.
-- Top-20 players' 250/500 matches barely changed (16 a season in both periods, team cups excluded). They vary year to year (12 to 18), so single years mislead.
-- Retirements and walkovers end about 3% of Masters matches in both periods (3.4% v 3.3%).
+- Top-20 players' tour-level matches went from about 40 a season to 43. They entered more Masters events (5.5 to 6.6 a season) and played about the same number of matches at each (2.7 to 2.8).
+- At the three events that moved to bigger draws in 2023, top-20 players' matches per event rose by 0.12, against 0.03 at events that didn't change, a difference of about 0.1 of a match. See `outputs/expansion_test.csv`.
+- Top-20 players' 250/500 matches were about 16 a season in both periods (team cups excluded). Individual years ranged from 12 to 18.
+- Retirements and walkovers ended about 3% of Masters matches in both periods (3.4% and 3.3%).
 
 **Bigger matchups? What fans see**
-- Top-20 v top-20 matchups per Masters event are back to pre-COVID levels (7.8 v 7.9), after dipping to 5.9 in 2021-22.
-- 33% of Masters finals in 2023-24 were top-10 v top-10, vs 60% in 2015-19 (partly an era effect, see below).
+- Top-20 v top-20 matches per Masters event were 7.8 in 2015-19 and 7.9 in 2023-24, after dipping to 5.9 in 2021-22.
+- 33% of Masters finals in 2023-24 were between two top-10 players, against 60% in 2015-19. Some of this is likely an era effect (see the context below).
 
 **The trade-off: who gains from the expansion**
-- Players ranked 51-100 took 26 main-draw places per Masters event in 2023 and 24 in 2024 (25 on average), vs 18 a year in 2015-19 (about 42% more). The bigger draws mostly added matches below the top 20, not for it.
-- Tested now: with a cap of 2-4 counting 250 results, 18-51% of top-20 players in 2023-24 play more 250s than the cap, but the excess is only 0.5-2 matches a player a season, out of about 43. The cap alone will not cut much load; Masters participation is the bigger lever. See `outputs/cap_test_250.csv`.
+- Players ranked 51-100 took 26 main-draw places per Masters event in 2023 and 24 in 2024 (25 on average), against 18 a year in 2015-19, about 42% more. Most of the extra places from the bigger draws went to players outside the top 20.
+- A test that can be run now: with a cap of 2-4 counting 250 results, 18-51% of top-20 players in 2023-24 played more 250s than the cap, but the excess was 0.5-2 matches a player a season, out of about 43. On these numbers the cap alone would affect a small share of top players' matches; most of their load is in Masters events, which top-30 players are already required to play. This assumes schedules stay the same once the rule applies. See `outputs/cap_test_250.csv`.
 
 ## How the Masters expanded
 Indian Wells and Miami already ran 96-player draws over about 12 days. From 2023, Madrid, Rome and Shanghai
@@ -28,17 +30,23 @@ for profit sharing with the tournaments and higher prize money. This data runs t
 wave only.
 
 ## Expansion or a generation that wins more?
-A first-principles check on the workload rise. If a new generation were simply winning more, top-20 players would play more matches per event everywhere. If the bigger draws were the cause, matches per event would rise only at the expanded events. Comparing the three events that moved to 96-player draws in 2023 (Madrid, Rome, Shanghai) with events whose draws did not change (Monte Carlo, Canada, Cincinnati, Paris), before and after 2023, shows neither: matches per event barely moved in either group. The extra load came from top-20 players entering more Masters events.
+Two explanations for the workload rise would leave different traces. If a new generation were simply winning
+more, top-20 players would play more matches per event everywhere. If the bigger draws were the cause, matches
+per event would rise only at the expanded events. I compared the three events that moved to 96-player draws in
+2023 (Madrid, Rome, Shanghai) with events whose draws did not change (Monte Carlo, Canada, Cincinnati, Paris),
+before and after 2023. Matches per event barely moved in either group, which points instead to top-20 players
+entering more Masters events. With only two seasons after the change, this is a short window.
 
 ## Real-world context (full, with sources)
-Averages hide who was missing and why. `outputs/top5_masters_absences.csv` lists the Masters events each top-5 player missed in every season. Four points change how the load figures should be read:
+Averages hide who was missing and why. `outputs/top5_masters_absences.csv` lists the Masters events each top-5
+player missed in every season. These points are worth keeping in mind when reading the load figures:
 
-- **2022:** Novak Djokovic missed Indian Wells and Miami because, unvaccinated, he could not enter the US ([NBC Sports](https://www.nbcsports.com/tennis/news/unvaccinated-novak-djokovic-says-he-is-out-of-indian-wells-miami)). The data shows he also missed Canada and Cincinnati. Shanghai was not held in 2020-22. Both pull 2022's figures down, which flatters the 2022-23 jump.
+- **2022:** Novak Djokovic missed Indian Wells and Miami because, unvaccinated, he couldn't enter the US ([NBC Sports](https://www.nbcsports.com/tennis/news/unvaccinated-novak-djokovic-says-he-is-out-of-indian-wells-miami)). The data shows he also missed Canada and Cincinnati. Shanghai wasn't held in 2020-22. Both lower 2022's figures, which is one reason I don't use 2022 as a baseline.
 - **2023-24:** Rafael Nadal played no Masters events in 2023 because of a hip injury ([CBS Sports](https://www.cbssports.com/tennis/news/rafael-nadal-pulls-out-of-french-open-because-of-hip-injury-says-he-plans-to-retire-after-2024)). Djokovic missed five in 2024, including after knee surgery in June ([Sky Sports](https://www.skysports.com/tennis/news/12040/13148277/novak-djokovic-has-knee-surgery-and-targets-return-as-soon-as-possible-after-french-open-withdrawal)).
-- **The veteran opt-out is closing:** the old rule cut a player's Masters commitment for 600+ matches, 12+ years on tour and age 31+ ([2012 rule text](https://tennishorts.com/federer-first-to-enjoy-quirky-atp-world-tour-rule)). The 2026 rulebook only honours reductions earned by the end of 2022. In 2015-24, the top-20 averages mix these veterans with players who had to play.
-- **The rules push top players to enter:** under the 2026 ATP rulebook, top-30 players must play every Masters event they are accepted into, plus four ATP 500s. Each Masters event missed cuts their share of the $21.5m Masters bonus pool by 25% (section 1.08). Monte Carlo is not mandatory; it counts toward the 500 requirement.
-- **Marquee finals are partly an era effect.** 2015 was the Big Four's peak (Djokovic reached 8 of 9 Masters finals). Later, rising players were still climbing the rankings: Alcaraz won Miami 2022 ranked 16, Rune won Paris 2022 ranked 18. Finalists ranked outside the top 10 rose from 23% (2015-19) to 33% (2023-24), so ranking at the time understates star power.
-- **Shanghai's absence does not drive the result:** the 2015-19 baseline had all nine events, and top-20 players still entered more Masters events in 2023-24 (about 6.6 v 5.5 a season).
+- **Veteran reductions:** an older rule reduced a player's Masters commitment after 600+ matches, 12+ years on tour and age 31+ ([2012 rule text](https://tennishorts.com/federer-first-to-enjoy-quirky-atp-world-tour-rule)). The 2026 rulebook only honours reductions earned by the end of 2022, so the 2015-24 top-20 averages mix veterans who had reductions with players who didn't.
+- **Entry rules:** under the 2026 ATP rulebook, top-30 players have to play every Masters event they're accepted into, plus four ATP 500s, and each Masters event they miss cuts their share of the $21.5m Masters bonus pool by 25% (section 1.08). Monte Carlo isn't mandatory; it counts toward the 500 requirement.
+- **Marquee finals and the end of an era:** 2015 was the Big Four's peak (Djokovic reached 8 of 9 Masters finals). More recently, some finalists were still climbing the rankings: Alcaraz won Miami 2022 ranked 16, and Rune won Paris 2022 ranked 18. Finalists ranked outside the top 10 rose from 23% (2015-19) to 33% (2023-24), so ranking at the time may understate how big some of these finals were.
+- **Shanghai's absence:** the 2015-19 baseline had all nine events, and top-20 players still entered more Masters events in 2023-24 (about 6.6 against 5.5 a season), so Shanghai's return doesn't by itself explain the rise.
 
 ## Method and limits
 - Match counts are a proxy for load. Minutes on court and recovery days between matches are closer to it, but public minutes data is patchy.
@@ -52,20 +60,20 @@ Averages hide who was missing and why. `outputs/top5_masters_absences.csv` lists
 - Team events (Laver Cup, ATP Cup, United Cup) are coded as 250/500 in the source. They are counted in total load but not as 250/500 matches. ATP 500s are identified by name.
 - The season finale is coded inconsistently in the source (e.g. 2023 Tour Finals as `A`), so it is reclassified by name; NextGen Finals (under-21) are excluded.
 - "Top-4 seeds out in first match" uses tournament seeding and each seed's first match played (after any bye).
-- 2020 was shortened by COVID and should be read with care.
+- 2020 was shortened by COVID, so its figures aren't comparable with other years.
 - Monte Carlo is not mandatory under the rules (it counts toward the 500 requirement) but is included here as a Masters event.
 - This is a baseline, not a causal test of the 2028 reforms. They can only be judged once that season's data exists.
 
 ## Days on site (follow-up)
-Prompted by a practitioner's point that two-week Masters events mean "days off but not really days off". One
-measure: days at a Masters event without a match, per top-20 player per season.
+Prompted by a practitioner's point that two-week Masters events mean "days off but not really days off". I use
+one measure: days at a Masters event without a match, per top-20 player per season.
 The data has no match dates, so `src/days_on_site.py` estimates the day of each round from a typical
 schedule: 96-player events run 12 days (first round days 1-2, then days 3-4, 5-6, 7, quarter-finals 8-9,
 semi-finals 10-11, final 12); 48/56-player events run 8 days (days 1-2, 3-4, 5, 6, 7, 8). A player's days on
 site = the estimated day of their last match; days without a match = days on site minus matches played. Same
 player base and windows as the main analysis (2015-19 v 2023-24).
-- Days at Masters events without a match: about 13 a season in 2015-19, 17 in 2023-24 (+29%).
-- For comparison, Masters matches rose from 13.7 to 15.2 (+11%).
+- Days at Masters events without a match: about 13 a season in 2015-19 and 17 in 2023-24 (about 29% more).
+- For comparison, Masters matches went from 13.7 to 15.2 (about 11% more).
 - Limits: arrival and practice days before an event are not counted (lower bound); real schedules vary by
   event and weather; a player who loses may stay for doubles or leave a day later. The 2025 expansion of
   Canada and Cincinnati to 12 days falls after the data ends. See `outputs/days_on_site.csv`.

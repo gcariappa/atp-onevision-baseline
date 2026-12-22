@@ -7,30 +7,33 @@ using public match data from 2015 to 2024.
 **[Read the 3-page report (PDF)](outputs/onevision_one_pager.pdf)** · [Full findings and method](docs/details.md)
 
 ## Four takeaways
+I compare two windows throughout: 2015-19, before COVID and with all nine Masters events held, and 2023-24, after
+the Masters expansion.
 
-### 1. Top players are playing more because they enter more events, not because draws got bigger
-All comparisons use the same windows: 2015-19 (before COVID, all nine Masters held) against 2023-24 (after the expansion).
-Top-20 players' tour-level matches rose from 40 to 43 a season. They entered more Masters events (5.5 to 6.6 a season)
-but played no more matches per event (2.7 to 2.8). Bigger Masters draws added about 0.1 of a match per event.
+### 1. Top players' extra matches come from entering more events, not from bigger draws
+Top-20 players played about 43 tour-level matches a season in 2023-24, against 40 in 2015-19. They entered more
+Masters events (6.6 a season, against 5.5), but played about the same number of matches at each one (2.8, against
+2.7). At the three events that moved to bigger draws in 2023, top-20 players played only about 0.1 of a match more
+per event than at the events that didn't change.
 
 <p>
 <img src="outputs/charts/chart_1.png" width="49%" alt="Tour-level matches per top-20 player">
 <img src="outputs/charts/chart_7.png" width="49%" alt="Masters events entered per top-20 player">
 </p>
 
-### 2. Top-v-top matchups have recovered, but marquee finals have not
-Top-20 v top-20 matchups per Masters event are back to pre-COVID levels (8 in both periods), after dipping to 6 in 2021-22.
-Finals are where fans lost out: 33% of Masters finals in 2023-24 were top-10 v top-10, against 60% in 2015-19, partly
-because the Big Four era ended.
+### 2. Top-v-top matchups are back to earlier levels; top-10 finals are not
+Top-20 v top-20 matches per Masters event were about 8 in both periods, after dipping to about 6 in 2021-22.
+Finals look different: 33% of Masters finals in 2023-24 were between two top-10 players, against 60% in 2015-19.
+Some of that is likely the end of the Big Four era (see the context below).
 
 <p>
 <img src="outputs/charts/chart_3.png" width="49%" alt="Top-20 v top-20 matchups per Masters event">
 <img src="outputs/charts/chart_4.png" width="49%" alt="Marquee Masters finals">
 </p>
 
-### 3. The 2023 Masters expansion mainly helped players ranked below the top 20
+### 3. Most of the expansion's extra places went to players ranked below the top 20
 Players ranked 51-100 took 26 main-draw places per Masters event in 2023 and 24 in 2024, an average of 25,
-against 18 a year in 2015-19. That is about 42% more.
+against 18 a year in 2015-19, about 42% more.
 
 <p><img src="outputs/charts/chart_2.png" width="49%" alt="Masters places for players ranked 51-100"></p>
 
@@ -44,7 +47,8 @@ against 18 a year in 2015-19. That is about 42% more.
 - More money for players: $350m+ in total compensation, a $50m bonus pool and a $25m year-end bonus that requires taking part in enough events.
 
 **What I tested now.** Today a top player can count every 250 result. From 2028 only some will count, so extra
-250s add matches without adding ranking points. Replaying 2023-24 with a cap of 2, 3 or 4 counting 250 results:
+250s would add matches without adding ranking points. The exact cap hasn't been confirmed, so I replayed 2023-24
+with a cap of 2, 3 or 4 counting 250 results:
 
 | Cap | Top-20 players over the cap | Matches that would stop earning points, per player a season |
 |---|---|---|
@@ -52,18 +56,21 @@ against 18 a year in 2015-19. That is about 42% more.
 | 3 | 34% | 1.0 |
 | 4 | 18% | 0.5 |
 
-Top-20 players play about 43 tour-level matches a season, so the cap on its own touches only 1-5% of their load.
-The bigger lever is Masters participation, which the bonus rules reward. Full table: `outputs/cap_test_250.csv`.
+Top-20 players play about 43 tour-level matches a season, so on these numbers the cap alone would affect 1-5% of
+their matches. Most of their load sits in Masters events, which top-30 players are already required to play. This
+assumes players keep the same schedule; they may change it once the rule is in place. Full table:
+`outputs/cap_test_250.csv`.
 
 **What has to wait for 2028.** Whether players actually enter fewer events, and whether players ranked 51-100 keep
 their extra Masters places.
 
 ## Follow-up: days off that aren't really days off
-Match counts miss the time players spend at a tournament between matches. Before 2023, 2 of the 9 Masters events
-ran about 12 days; 5 did in 2023-24, and 7 from 2025. Estimating each player's days on site from the round they
-reached, **top-20 players spent about 17 days a season at Masters events without a match in 2023-24, against 13
-in 2015-19 (+29%)**, while their Masters matches rose 11%. These are lower bounds: days before an event starts are
-not counted. [How the estimate works](docs/details.md#days-on-site-follow-up).
+Match counts don't capture the time players spend at a tournament between matches. Before 2023, 2 of the 9
+Masters events ran about 12 days; 5 did in 2023-24, and 7 from 2025. Estimating each player's days on site from
+the round they reached, top-20 players spent about 17 days a season at Masters events without a match in
+2023-24, against 13 in 2015-19 (about 29% more), while their Masters matches rose about 11%. The data has no match
+dates, so these are estimates, and days before an event starts aren't counted.
+[How the estimate works](docs/details.md#days-on-site-follow-up).
 
 <p><img src="outputs/charts/chart_days_on_site.png" width="60%" alt="Masters days on site without a match per top-20 player"></p>
 
