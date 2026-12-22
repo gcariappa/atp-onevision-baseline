@@ -16,6 +16,8 @@ Masters events (6.6 a season, against 5.5), but played about the same number of 
 2.7). The bigger draws didn't add matches for them: in a 96-player draw, the top 32 seeds get a bye through the
 first round, so the extra round is played by lower-ranked players. At Madrid, Rome and Shanghai, top-20 players
 played about 2.7 matches per event before 2023 and 2.8 after, much as at the events that didn't change.
+The bye doesn't shorten the event, though: the tournament still runs about 12 days, so top players can spend more
+days on site for the same number of matches (see the follow-up below).
 
 <p>
 <img src="outputs/charts/chart_1.png" width="49%" alt="Tour-level matches per top-20 player">
