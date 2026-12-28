@@ -328,8 +328,8 @@ def findings(pm, fm, et):
             f"the top 20.",
             "A test that can be run now: replaying 2023-24 with a cap of 2-4 counting 250 results, 18-51% of top-20 "
             "players played more 250s than the cap, but the excess was 0.5-2 matches a player a season, out of about "
-            "43. On these numbers the cap alone would affect a small share of their matches; most of their load is in "
-            "Masters events, which top-30 players already have to play. This assumes schedules stay the same. How "
+            "43. On these numbers the cap alone would affect a small share of their matches: Masters events and "
+            "Grand Slams make up about 25 of the 43, and 250s about 7. This assumes schedules stay the same. How "
             "players respond, and whether players ranked 51-100 keep their places, can only be seen from 2028.",
         ],
     }

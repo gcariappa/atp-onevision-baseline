@@ -19,7 +19,7 @@ an unusually high or low year.
 
 **The trade-off: who gains from the expansion**
 - Players ranked 51-100 took 26 main-draw places per Masters event in 2023 and 24 in 2024 (25 on average), against 18 a year in 2015-19, about 42% more. Most of the extra places from the bigger draws went to players outside the top 20.
-- A test that can be run now: with a cap of 2-4 counting 250 results, 18-51% of top-20 players in 2023-24 played more 250s than the cap, but the excess was 0.5-2 matches a player a season, out of about 43. On these numbers the cap alone would affect a small share of top players' matches; most of their load is in Masters events, which top-30 players are already required to play. This assumes schedules stay the same once the rule applies. See `outputs/cap_test_250.csv`.
+- A test that can be run now: with a cap of 2-4 counting 250 results, 18-51% of top-20 players in 2023-24 played more 250s than the cap, but the excess was 0.5-2 matches a player a season, out of about 43. On these numbers the cap alone would affect a small share of top players' matches; Masters events and Grand Slams make up about 25 of the 43, and 250s about 7. This assumes schedules stay the same once the rule applies. See `outputs/cap_test_250.csv`.
 
 ## How the Masters expanded
 Indian Wells and Miami already ran 96-player draws over about 12 days. From 2023, Madrid, Rome and Shanghai

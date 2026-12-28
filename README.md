@@ -60,7 +60,7 @@ with a cap of 2, 3 or 4 counting 250 results:
 | 4 | 18% | 0.5 |
 
 Top-20 players play about 43 tour-level matches a season, so on these numbers the cap alone would affect 1-5% of
-their matches. Most of their load sits in Masters events, which top-30 players are already required to play. This
+their matches. Masters events and Grand Slams make up about 25 of the 43, and 250s about 7. This
 assumes players keep the same schedule; they may change it once the rule is in place. Full table:
 `outputs/cap_test_250.csv`.
 
