@@ -366,8 +366,8 @@ CONTEXT = [
     "missed Canada and Cincinnati. Shanghai wasn't held in 2020-22. Both lower 2022's load figures.",
     "2023: Rafael Nadal played no Masters events because of a hip injury. 2024: Djokovic missed five, including "
     "after knee surgery in June.",
-    "Under the 2026 rulebook, top-30 players have to play every Masters event they're accepted into, plus four ATP "
-    "500s, and each Masters event they miss cuts their share of a $21.5m bonus pool by 25%.",
+    "Under the 2026 rulebook, top-30 players have to play every Masters event they're accepted into except Monte "
+    "Carlo, plus four ATP 500s. Each one they miss can cut their share of a $21.5m bonus pool by 25%.",
     "Reduced Masters commitments for veterans (600+ matches, 12+ years on tour, age 31+) now apply only to players "
     "who earned them by the end of 2022.",
     "Some of the drop in top-10 finals is likely the end of the Big Four era: Djokovic reached 8 of 9 finals in "
